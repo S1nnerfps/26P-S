@@ -718,18 +718,132 @@
     </div>
   </div>
 
+  <!-- Gamma Function Primer -->
+  <div class="bg-white rounded-2xl border border-indigo-200 p-5 shadow-sm space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">前置工具 · 必会</span>
+        <h3 class="font-bold text-slate-900">伽马函数 $\Gamma(\alpha)$：把「阶乘」平滑推广到所有正实数</h3>
+      </div>
+      <span class="text-xs text-slate-500">学懂它，Gamma 分布、卡方分布与核方法瞬间贯通</span>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-4 items-center">
+      <div class="lg:col-span-7 space-y-2 text-sm text-slate-700">
+        <div class="formula-box rounded-xl p-3 text-slate-800">
+          <strong>定义</strong>（$\alpha > 0$）：$$\Gamma(\alpha) = \int_0^{+\infty} x^{\alpha-1} e^{-x}\,dx$$
+        </div>
+        <ul class="text-xs sm:text-sm space-y-1.5">
+          <li><strong>① 递推降阶公式</strong>：$\Gamma(\alpha+1) = \alpha\,\Gamma(\alpha)$（像阶乘 $n! = n\cdot(n-1)!$ 一样一层层往下降）。</li>
+          <li><strong>② 正整数退化为阶乘</strong>：$\Gamma(n) = (n-1)!$ —— <strong>注意差 1</strong>！如 $\Gamma(1)=0!=1,\ \Gamma(2)=1!=1,\ \Gamma(3)=2!=2,\ \Gamma(4)=3!=6$。</li>
+          <li><strong>③ 半整数黄金值</strong>：$\Gamma\!\left(\frac{1}{2}\right)=\sqrt{\pi}$，配合递推立得 $\Gamma\!\left(\frac{3}{2}\right)=\frac{1}{2}\sqrt{\pi}$，$\Gamma\!\left(\frac{5}{2}\right)=\frac{3}{4}\sqrt{\pi}$。</li>
+          <li><strong>④ 带参数 $\lambda$ 换元秒杀式</strong>（令 $t=\lambda x$）：
+            $$\int_0^{+\infty} x^{\alpha-1} e^{-\lambda x}\,dx = \frac{\Gamma(\alpha)}{\lambda^\alpha}\quad (\alpha>0,\ \lambda>0)$$
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <svg viewBox="0 0 290 175" class="w-full max-w-xs h-auto rounded-xl border border-slate-200 bg-slate-50">
+          <!-- Axes -->
+          <line x1="34" y1="146" x2="274" y2="146" stroke="#475569" stroke-width="1.5"/>
+          <line x1="34" y1="16" x2="34" y2="146" stroke="#475569" stroke-width="1.5"/>
+          <!-- Grid lines -->
+          <line x1="34" y1="126" x2="270" y2="126" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+          <line x1="34" y1="106" x2="270" y2="106" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+          <line x1="34" y1="26" x2="270" y2="26" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+          <!-- Gamma(x) curve on x in [0.35, 4.1], y scale: 146 - 20*y -->
+          <path d="M 52 94 Q 60 110, 62 110.6 Q 74 126, 90 126 Q 118 129, 146 126 Q 178 122, 202 106 Q 235 80, 258 26" fill="none" stroke="#4f46e5" stroke-width="2.4"/>
+          <!-- Key points: (0.5, 1.77)->(62,110.6), (1,1)->(90,126), (2,1)->(146,126), (3,2)->(202,106), (4,6)->(258,26) -->
+          <circle cx="62" cy="110.6" r="3.6" fill="#e11d48"/>
+          <circle cx="90" cy="126" r="3.6" fill="#059669"/>
+          <circle cx="146" cy="126" r="3.6" fill="#059669"/>
+          <circle cx="202" cy="106" r="3.6" fill="#059669"/>
+          <circle cx="258" cy="26" r="3.6" fill="#059669"/>
+          <!-- Labels -->
+          <text x="64" y="102" font-size="9.5" font-weight="700" fill="#be123c">(0.5, √π)</text>
+          <text x="90" y="140" font-size="9.5" fill="#047857" text-anchor="middle">1</text>
+          <text x="146" y="140" font-size="9.5" fill="#047857" text-anchor="middle">2</text>
+          <text x="202" y="140" font-size="9.5" fill="#047857" text-anchor="middle">3</text>
+          <text x="258" y="140" font-size="9.5" fill="#047857" text-anchor="middle">4</text>
+          <text x="90" y="119" font-size="9" fill="#047857" text-anchor="middle">0!=1</text>
+          <text x="146" y="119" font-size="9" fill="#047857" text-anchor="middle">1!=1</text>
+          <text x="202" y="98" font-size="9" fill="#047857" text-anchor="middle">2!=2</text>
+          <text x="234" y="30" font-size="9.5" font-weight="700" fill="#047857">(4, 3!=6)</text>
+          <text x="26" y="129" font-size="9" fill="#64748b" text-anchor="end">1</text>
+          <text x="26" y="109" font-size="9" fill="#64748b" text-anchor="end">2</text>
+          <text x="26" y="29" font-size="9" fill="#64748b" text-anchor="end">6</text>
+          <text x="155" y="164" font-size="10" font-weight="600" fill="#334155" text-anchor="middle">y = Γ(α) 穿过了所有 (n, (n-1)!) 阶乘点</text>
+        </svg>
+      </div>
+    </div>
+
+    <details class="proof-box">
+      <summary>展开查看：$\Gamma(\alpha+1)=\alpha\Gamma(\alpha)$ 与 $\Gamma(1/2)=\sqrt{\pi}$ 简明证明</summary>
+      <div class="proof-body space-y-1.5">
+        <p><strong>① 递推公式（分部积分 1 步）</strong>：$\Gamma(\alpha+1)=\int_0^{+\infty} x^\alpha e^{-x}\,dx = \big[-x^\alpha e^{-x}\big]_0^{+\infty} + \alpha\int_0^{+\infty} x^{\alpha-1}e^{-x}\,dx = 0 + \alpha\Gamma(\alpha)$。</p>
+        <p><strong>② $\Gamma(1)=1$</strong>：$\Gamma(1)=\int_0^{+\infty} e^{-x}\,dx = 1$，由此递推即得 $\Gamma(n)=(n-1)!$。</p>
+        <p><strong>③ $\Gamma(1/2)=\sqrt{\pi}$</strong>：令 $x=\frac{t^2}{2}\ (t>0)$，则 $dx=t\,dt$，$x^{-1/2}=\frac{\sqrt{2}}{t}$，代入得：</p>
+        $$\Gamma\!\left(\frac{1}{2}\right)=\int_0^{+\infty} x^{-1/2}e^{-x}\,dx=\sqrt{2}\int_0^{+\infty} e^{-t^2/2}\,dt=\frac{\sqrt{2}}{2}\int_{-\infty}^{+\infty} e^{-t^2/2}\,dt=\frac{\sqrt{2}}{2}\cdot\sqrt{2\pi}=\sqrt{\pi}$$
+      </div>
+    </details>
+  </div>
+
   <!-- 4th edition Distribution Kernel highlight -->
-  <div class="trap-box rounded-2xl p-4 sm:p-5 text-sm text-slate-800 space-y-2">
-    <div class="flex items-center gap-2 font-bold text-amber-900">
+  <div class="trap-box rounded-2xl p-4 sm:p-5 text-sm text-slate-800 space-y-3">
+    <div class="flex flex-wrap items-center gap-2 font-bold text-amber-900">
       <span class="new4e-badge text-xs px-2 py-0.5 rounded-full">第四版重点 §2.5.6</span>
-      <span>连续分布的「核 (Kernel)」—— 期末积分与贝叶斯后验秒杀技</span>
+      <span>连续分布的「核 (Kernel)」—— 通俗理解与期末秒杀三步法</span>
     </div>
-    <p>若密度函数 $p(x)=c\cdot k(x)$，其中 $c$ 是与 $x$ 无关的归一化常数，则称 $k(x)$ 为该分布的<strong>核</strong>。只要认出核的形式，就能直接写出积分 $\int k(x)\,dx = 1/c$：</p>
-    <div class="grid sm:grid-cols-3 gap-2 pt-1 text-xs">
-      <div class="bg-white/80 p-2.5 rounded-lg border border-amber-200"><strong>正态核</strong>：$\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)\ (\sigma>0)$，常数 $\frac{1}{\sqrt{2\pi}\sigma}$</div>
-      <div class="bg-white/80 p-2.5 rounded-lg border border-amber-200"><strong>Gamma 核</strong>：$x^{\alpha-1}e^{-\lambda x}\ (x>0,\ \alpha,\lambda>0)$，常数 $\frac{\lambda^\alpha}{\Gamma(\alpha)}$</div>
-      <div class="bg-white/80 p-2.5 rounded-lg border border-amber-200"><strong>Beta 核</strong>：$x^{a-1}(1-x)^{b-1}\ (0 \lt x \lt 1,\ a,b>0)$，常数 $\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}$</div>
+
+    <div class="bg-white/85 rounded-xl p-3.5 border border-amber-200/80 space-y-1.5 text-xs sm:text-sm">
+      <p><strong>大白话理解</strong>：任意密度函数都可以拆成两块：$p(x) = \underbrace{c}_{\text{与 }x\text{ 无关的常数}} \times \underbrace{k(x)}_{\text{含 }x\text{ 的「骨架 / 核」}}$。</p>
+      <p>• <strong>核 $k(x)$</strong> 决定了分布的<strong>形状</strong>；常数 $c$ 只是为了把曲线下的总面积缩放成 $1$（即 $\int c\cdot k(x)\,dx=1$）。</p>
+      <p>• <strong>为什么能秒杀积分？</strong>把常数 $c$ 除到右边，立刻得到<strong>核心恒等式</strong>：$\displaystyle\int k(x)\,dx = \frac{1}{c}$！以后遇到复杂积分，<strong>不用硬算分部积分</strong>，只需三步：<strong>① 抽出含 $x$ 的核 $k(x)$ → ② 认出它属于哪个分布并读出参数 → ③ 直接写出 $1/c$</strong>。</p>
     </div>
+
+    <div class="grid sm:grid-cols-3 gap-2.5 text-xs">
+      <div class="bg-white/90 p-3 rounded-lg border border-amber-200 space-y-1">
+        <div class="font-bold text-indigo-800">正态核 $N(\mu,\sigma^2)$</div>
+        <div>核：$\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)\ (\sigma>0)$</div>
+        <div>常数 $c=\frac{1}{\sqrt{2\pi}\sigma}$</div>
+        <div class="text-amber-900 font-semibold">$\Rightarrow \int_{-\infty}^{+\infty} k(x)\,dx = \sqrt{2\pi}\sigma$</div>
+      </div>
+      <div class="bg-white/90 p-3 rounded-lg border border-amber-200 space-y-1">
+        <div class="font-bold text-emerald-800">Gamma 核 $Ga(\alpha,\lambda)$</div>
+        <div>核：$x^{\alpha-1}e^{-\lambda x}\ (x>0,\ \alpha,\lambda>0)$</div>
+        <div>常数 $c=\frac{\lambda^\alpha}{\Gamma(\alpha)}$</div>
+        <div class="text-amber-900 font-semibold">$\Rightarrow \int_0^{+\infty} k(x)\,dx = \frac{\Gamma(\alpha)}{\lambda^\alpha}$</div>
+      </div>
+      <div class="bg-white/90 p-3 rounded-lg border border-amber-200 space-y-1">
+        <div class="font-bold text-purple-800">Beta 核 $Be(a,b)$</div>
+        <div>核：$x^{a-1}(1-x)^{b-1}\ (0 \lt x \lt 1,\ a,b>0)$</div>
+        <div>常数 $c=\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}$</div>
+        <div class="text-amber-900 font-semibold">$\Rightarrow \int_0^1 k(x)\,dx = \frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}$</div>
+      </div>
+    </div>
+
+    <details class="proof-box">
+      <summary>展开查看：3 道手把手实战例题（一看就会用「核」秒杀积分与贝叶斯后验）</summary>
+      <div class="proof-body space-y-2.5">
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="font-bold text-slate-900">例 1（Gamma 核秒杀积分）：计算 $I=\int_0^{+\infty} x^3 e^{-2x}\,dx$</div>
+          <p class="mt-1">对照 Gamma 核 $x^{\alpha-1}e^{-\lambda x}$：这里 $x^3=x^{4-1}$，所以 <strong>$\alpha=4,\ \lambda=2$</strong>（切记指数上要 $+1$！）。无需做 3 次分部积分，直接套 $1/c$：</p>
+          $$I=\frac{\Gamma(4)}{2^4}=\frac{3!}{16}=\frac{6}{16}=\frac{3}{8}$$
+        </div>
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="font-bold text-slate-900">例 2（正态核秒杀配方积分）：计算 $J=\int_{-\infty}^{+\infty} e^{-2x^2+4x}\,dx$</div>
+          <p class="mt-1">先对指数配方：$-2x^2+4x = -2(x-1)^2+2 = 2 - \frac{(x-1)^2}{2\cdot (1/2)^2}$。把常数 $e^2$ 提出来，剩下的 $e^{-\frac{(x-1)^2}{2(1/2)^2}}$ 正是 $\mu=1,\ \sigma=\frac{1}{2}$ 的正态核！立刻得：</p>
+          $$J = e^2 \int_{-\infty}^{+\infty} e^{-\frac{(x-1)^2}{2(1/2)^2}}\,dx = e^2 \cdot \sqrt{2\pi}\cdot\frac{1}{2} = \frac{\sqrt{2\pi}}{2}e^2$$
+        </div>
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="font-bold text-slate-900">例 3（Beta 核秒杀第 6 章贝叶斯后验）：先验 $\theta\sim Be(2,3)$，投 5 次出 4 正，求后验分布</div>
+          <p class="mt-1">把所有不含 $\theta$ 的常数全扔掉，只乘含 $\theta$ 的核：先验核 $\theta^{2-1}(1-\theta)^{3-1}$ 乘以似然核 $\theta^4(1-\theta)^1$：</p>
+          $$\pi(\theta\mid x)\propto \theta^{1}(1-\theta)^{2}\cdot \theta^4(1-\theta)^1 = \theta^{5}(1-\theta)^{3} = \theta^{6-1}(1-\theta)^{4-1}$$
+          <p>一眼认出这是 $Be(6,4)$ 的 Beta 核，所以后验分布直接就是 $Be(6,4)$（连贝叶斯分母积分都不用算！）。</p>
+        </div>
+      </div>
+    </details>
   </div>
 
   <!-- Interactive Visualization 2: Distribution Lab -->
