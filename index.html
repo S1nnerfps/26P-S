@@ -92,6 +92,44 @@
     table.std-table tr:hover td {
       background: #f8fafc;
     }
+    details.proof-box {
+      margin-top: 0.5rem;
+      border: 1px solid #e0e7ff;
+      border-radius: 0.75rem;
+      background: #f8fafc;
+      overflow: hidden;
+    }
+    details.proof-box > summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #4338ca;
+      background: #eef2ff;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+    details.proof-box > summary::-webkit-details-marker { display: none; }
+    details.proof-box > summary:hover { background: #e0e7ff; }
+    details.proof-box > summary::before {
+      content: "▸";
+      display: inline-block;
+      transition: transform 0.18s ease;
+      font-size: 0.8rem;
+    }
+    details.proof-box[open] > summary::before { transform: rotate(90deg); }
+    details.proof-box .proof-body {
+      padding: 0.75rem 0.9rem;
+      font-size: 0.8rem;
+      color: #334155;
+      line-height: 1.65;
+      border-top: 1px solid #e0e7ff;
+      background: #ffffff;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -402,6 +440,34 @@
     <div class="text-sm text-slate-700 pt-2 border-t border-indigo-200/70">
       <strong>独立性要点</strong>：$A,B$ 独立 $\iff P(AB)=P(A)P(B)$。注意：<strong>两两独立 $\not\Rightarrow$ 相互独立</strong>（如三事件需额外满足 $P(ABC)=P(A)P(B)P(C)$）；<strong>互不相容与独立不可混为一谈</strong>（当 $P(A)>0,P(B)>0$ 时，互不相容必不独立）。
     </div>
+    <details class="proof-box">
+      <summary>展开查看：全概率与贝叶斯公式的分割图示与推导证明</summary>
+      <div class="proof-body grid md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-5 flex justify-center">
+          <svg viewBox="0 0 280 150" class="w-full max-w-xs h-auto rounded-lg border border-slate-200 bg-slate-50">
+            <rect x="8" y="8" width="264" height="134" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="74" y1="8" x2="74" y2="142" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+            <line x1="140" y1="8" x2="140" y2="142" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+            <line x1="206" y1="8" x2="206" y2="142" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+            <ellipse cx="140" cy="80" rx="108" ry="38" fill="rgba(79,70,229,0.16)" stroke="#4f46e5" stroke-width="2"/>
+            <clipPath id="bayes-clip-b2"><rect x="74" y="8" width="66" height="134"/></clipPath>
+            <ellipse cx="140" cy="80" rx="108" ry="38" fill="rgba(225,29,72,0.32)" clip-path="url(#bayes-clip-b2)"/>
+            <text x="41" y="26" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">B₁</text>
+            <text x="107" y="26" font-size="11" font-weight="700" fill="#be123c" text-anchor="middle">B₂</text>
+            <text x="173" y="26" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">B₃</text>
+            <text x="239" y="26" font-size="11" font-weight="700" fill="#475569" text-anchor="middle">B₄</text>
+            <text x="107" y="84" font-size="11" font-weight="700" fill="#9f1239" text-anchor="middle">AB₂</text>
+            <text x="173" y="84" font-size="11" font-weight="600" fill="#3730a3" text-anchor="middle">AB₃</text>
+            <text x="235" y="132" font-size="10" fill="#4f46e5" font-weight="600">椭圆 = 事件 A</text>
+          </svg>
+        </div>
+        <div class="md:col-span-7 space-y-1.5">
+          <p><strong>① 全概率证明</strong>：由于 $B_1,\dots,B_n$ 构成 $\Omega$ 的分割，事件 $A$ 可分解为两两互不相容的切片 $A = A\Omega = \bigcup_{i=1}^n (AB_i)$。由有限可加性与乘法公式：</p>
+          $$P(A)=\sum_{i=1}^n P(AB_i)=\sum_{i=1}^n P(B_i)P(A\mid B_i)$$
+          <p><strong>② 贝叶斯证明</strong>：红色切片 $AB_k$ 占整个椭圆 $A$ 的比例即为后验概率：由条件概率定义 $P(B_k\mid A)=\dfrac{P(AB_k)}{P(A)}$，分子用乘法公式 $P(B_k)P(A\mid B_k)$，分母代入全概率公式即得证。</p>
+        </div>
+      </div>
+    </details>
   </div>
 
   <!-- Interactive Visualization 1: Bayes Medical Screening + Venn -->
@@ -576,6 +642,15 @@
           <br/>① 分布函数法（通用，尤其 $Y=X^2$ 等非单调变换）；
           <br/>② 严格单调公式：若 $g$ 严格单调且反函数 $x=h(y)$ 导数 $h'(y)$ 连续，则在 $y$ 的取值区间 $(\alpha,\beta)$ 内 $p_Y(y)=p_X[h(y)]\cdot |h'(y)|$，其余处为 $0$（<strong>切勿漏写 $y$ 的范围！</strong>）。</li>
       </ul>
+      <details class="proof-box">
+        <summary>展开查看：单调变换密度公式推导证明</summary>
+        <div class="proof-body space-y-1.5">
+          <p>从分布函数定义 $F_Y(y)=P(g(X)\le y)$ 出发，分两种单调性讨论：</p>
+          <p>• 若 $g$ <strong>严格递增</strong>（$h'(y)>0$）：$F_Y(y)=P(X\le h(y))=F_X(h(y))$，求导得 $p_Y(y)=p_X[h(y)]h'(y)$。</p>
+          <p>• 若 $g$ <strong>严格递减</strong>（$h'(y)\lt 0$）：$F_Y(y)=P(X\ge h(y))=1-F_X(h(y))$，求导得 $p_Y(y)=-p_X[h(y)]h'(y)$。</p>
+          <p>两种情形合并即得 $p_Y(y)=p_X[h(y)]\cdot |h'(y)|$（$y\in(\alpha,\beta)$），区间外 $F_Y(y)$ 为常数 $0$ 或 $1$，故导数为 $0$。</p>
+        </div>
+      </details>
     </div>
 
     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
@@ -589,6 +664,57 @@
           $$P(|X-E(X)|\ge \varepsilon)\le \frac{\mathrm{Var}(X)}{\varepsilon^2}$$
         </li>
       </ul>
+      <details class="proof-box">
+        <summary>展开查看：马尔可夫 & 切比雪夫不等式的几何图示与公式证明</summary>
+        <div class="proof-body space-y-3">
+          <div class="grid sm:grid-cols-2 gap-3 items-center">
+            <svg viewBox="0 0 280 155" class="w-full h-auto rounded-lg border border-slate-200 bg-slate-50">
+              <!-- Axes -->
+              <line x1="28" y1="128" x2="266" y2="128" stroke="#475569" stroke-width="1.5"/>
+              <line x1="28" y1="16" x2="28" y2="128" stroke="#475569" stroke-width="1.5"/>
+              <!-- Density curve (right-skewed on x>=0) -->
+              <path d="M 28 128 Q 52 24, 96 68 T 185 112 T 260 126" fill="none" stroke="#4f46e5" stroke-width="2.2"/>
+              <!-- Tail shaded area x >= a -->
+              <path d="M 136 128 L 136 93 Q 162 104, 185 112 T 260 126 L 260 128 Z" fill="rgba(225,29,72,0.28)"/>
+              <!-- Vertical line at x = a -->
+              <line x1="136" y1="30" x2="136" y2="128" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <!-- Step function a * I(x>=a) visual hint -->
+              <line x1="28" y1="128" x2="136" y2="128" stroke="#059669" stroke-width="2.2"/>
+              <line x1="136" y1="78" x2="260" y2="78" stroke="#059669" stroke-width="2" stroke-dasharray="3 2"/>
+              <text x="136" y="143" font-size="11" font-weight="700" fill="#be123c" text-anchor="middle">a</text>
+              <text x="28" y="143" font-size="10" fill="#64748b" text-anchor="middle">0</text>
+              <text x="195" y="106" font-size="10" font-weight="700" fill="#be123c" text-anchor="middle">阴影面积 = P(X≥a)</text>
+              <text x="200" y="72" font-size="9.5" font-weight="600" fill="#047857" text-anchor="middle">在 x≥a 上恒有 x ≥ a</text>
+              <text x="148" y="24" font-size="10.5" font-weight="700" fill="#312e81" text-anchor="middle">马尔可夫：截断积分放缩</text>
+            </svg>
+            <svg viewBox="0 0 280 155" class="w-full h-auto rounded-lg border border-slate-200 bg-slate-50">
+              <line x1="20" y1="128" x2="264" y2="128" stroke="#475569" stroke-width="1.5"/>
+              <line x1="142" y1="24" x2="142" y2="128" stroke="#94a3b8" stroke-dasharray="3 3"/>
+              <!-- Bell curve -->
+              <path d="M 24 126 Q 74 122, 102 74 Q 142 12, 182 74 Q 210 122, 260 126" fill="none" stroke="#4f46e5" stroke-width="2.2"/>
+              <!-- Left tail -->
+              <path d="M 24 128 L 24 126 Q 55 124, 82 103 L 82 128 Z" fill="rgba(245,158,11,0.38)"/>
+              <!-- Right tail -->
+              <path d="M 202 128 L 202 103 Q 229 124, 260 126 L 260 128 Z" fill="rgba(245,158,11,0.38)"/>
+              <line x1="82" y1="44" x2="82" y2="128" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <line x1="202" y1="44" x2="202" y2="128" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <text x="142" y="143" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">μ</text>
+              <text x="82" y="143" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">μ-ε</text>
+              <text x="202" y="143" font-size="10" font-weight="700" fill="#b45309" text-anchor="middle">μ+ε</text>
+              <text x="142" y="22" font-size="10.5" font-weight="700" fill="#92400e" text-anchor="middle">切比雪夫：双尾概率 ≤ σ²/ε²</text>
+              <text x="52" y="96" font-size="9.5" fill="#b45309" text-anchor="middle">左尾</text>
+              <text x="232" y="96" font-size="9.5" fill="#b45309" text-anchor="middle">右尾</text>
+            </svg>
+          </div>
+          <div class="space-y-1.5">
+            <p><strong>① 马尔可夫不等式证明</strong>（连续型直觉版）：因 $X\ge 0$，舍去 $[0,a)$ 上的非负积分，并在 $[a,\infty)$ 上用 $x\ge a$ 缩小被积函数：</p>
+            $$E(X)=\int_0^{+\infty} x\,p(x)\,dx \ge \int_a^{+\infty} x\,p(x)\,dx \ge a\int_a^{+\infty} p(x)\,dx = a\,P(X\ge a)$$
+            <p class="text-xs text-slate-500">（离散/一般情形通用证法：构造示性变量 $I_{\{X\ge a\}}$，因 $X\ge 0$ 恒有 $a\,I_{\{X\ge a\}}\le X$，两边取期望即得 $a\,P(X\ge a)\le E(X)$。）</p>
+            <p><strong>② 切比雪夫不等式证明</strong>：令非负随机变量 $Y=(X-E(X))^2\ge 0$，取门槛 $a=\varepsilon^2>0$，直接套用马尔可夫不等式：</p>
+            $$P(|X-E(X)|\ge \varepsilon)=P\big((X-E(X))^2\ge \varepsilon^2\big)\le \frac{E[(X-E(X))^2]}{\varepsilon^2}=\frac{\mathrm{Var}(X)}{\varepsilon^2}$$
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 
@@ -729,6 +855,36 @@
     <div class="text-xs text-slate-700 pt-2 border-t border-indigo-200/70">
       <strong>二元正态条件分布</strong>：若 $(X,Y)\sim N(\mu_1,\mu_2,\sigma_1^2,\sigma_2^2,\rho)$，则 $Y\mid X=x \sim N\!\left(\mu_2+\rho\frac{\sigma_2}{\sigma_1}(x-\mu_1),\ \sigma_2^2(1-\rho^2)\right)$。
     </div>
+    <details class="proof-box">
+      <summary>展开查看：重期望与全方差公式的几何分解与推导证明</summary>
+      <div class="proof-body grid md:grid-cols-12 gap-4 items-center">
+        <div class="md:col-span-5 flex justify-center">
+          <svg viewBox="0 0 280 155" class="w-full max-w-xs h-auto rounded-lg border border-slate-200 bg-slate-50">
+            <line x1="20" y1="128" x2="264" y2="128" stroke="#475569" stroke-width="1.5"/>
+            <!-- Group 1 curve -->
+            <path d="M 30 128 Q 58 60, 86 128" fill="rgba(79,70,229,0.18)" stroke="#4f46e5" stroke-width="1.8"/>
+            <line x1="58" y1="86" x2="58" y2="128" stroke="#4f46e5" stroke-dasharray="3 2"/>
+            <!-- Group 2 curve -->
+            <path d="M 110 128 Q 144 46, 178 128" fill="rgba(14,165,233,0.18)" stroke="#0284c7" stroke-width="1.8"/>
+            <line x1="144" y1="78" x2="144" y2="128" stroke="#0284c7" stroke-dasharray="3 2"/>
+            <!-- Group 3 curve -->
+            <path d="M 188 128 Q 222 64, 256 128" fill="rgba(16,185,129,0.18)" stroke="#059669" stroke-width="1.8"/>
+            <line x1="222" y1="88" x2="222" y2="128" stroke="#059669" stroke-dasharray="3 2"/>
+            <!-- Between-group arrow -->
+            <line x1="58" y1="36" x2="222" y2="36" stroke="#e11d48" stroke-width="1.8"/>
+            <circle cx="58" cy="36" r="3" fill="#e11d48"/><circle cx="144" cy="36" r="3" fill="#e11d48"/><circle cx="222" cy="36" r="3" fill="#e11d48"/>
+            <text x="140" y="26" font-size="10" font-weight="700" fill="#be123c" text-anchor="middle">组间均值波动：Var[E(X|Y)]</text>
+            <text x="144" y="144" font-size="10" font-weight="600" fill="#334155" text-anchor="middle">各组内部宽度平均：E[Var(X|Y)]</text>
+          </svg>
+        </div>
+        <div class="md:col-span-7 space-y-1.5">
+          <p><strong>① 重期望证明</strong>（连续型）：利用 $p(x,y)=p_{X\mid Y}(x\mid y)p_Y(y)$ 交换积分次序：</p>
+          $$E\big[E(X\mid Y)\big]=\int\!\left(\int x\,p_{X\mid Y}(x\mid y)\,dx\right)p_Y(y)\,dy=\iint x\,p(x,y)\,dx\,dy=E(X)$$
+          <p><strong>② 全方差证明</strong>：将离差拆为 $X-E(X)=\big(X-E(X\mid Y)\big)+\big(E(X\mid Y)-E(X)\big)$，平方取期望后，交叉项在给定 $Y$ 下条件期望为 $0$（正交分解），故交叉项期望为 $0$，即得：</p>
+          $$\mathrm{Var}(X)=E\big[(X-E(X\mid Y))^2\big]+E\big[(E(X\mid Y)-E(X))^2\big]=E\big[\mathrm{Var}(X\mid Y)\big]+\mathrm{Var}\big[E(X\mid Y)\big]$$
+        </div>
+      </div>
+    </details>
   </div>
 
   <!-- Interactive Visualization 3: Bivariate Normal Correlation Explorer -->
@@ -823,6 +979,16 @@
         <p class="text-xs text-slate-600 mt-1"><strong>连续性修正</strong>（$a,b$ 为整数）：$P(a\le S_n\le b)\approx \Phi\!\left(\frac{b+0.5-np}{\sqrt{npq}}\right)-\Phi\!\left(\frac{a-0.5-np}{\sqrt{npq}}\right)$。</p>
       </div>
     </div>
+    <details class="proof-box">
+      <summary>展开查看：切比雪夫大数定律与 CLT（特征函数法）核心证明思路</summary>
+      <div class="proof-body space-y-2">
+        <p><strong>① 切比雪夫大数定律证明</strong>：令 $\bar{X}_n=\frac{1}{n}\sum_{i=1}^n X_i$，$\bar{\mu}_n=\frac{1}{n}\sum_{i=1}^n E(X_i)$。由两两不相关性知 $\mathrm{Var}(\bar{X}_n)=\frac{1}{n^2}\sum_{i=1}^n\mathrm{Var}(X_i)\le \frac{C}{n}$。对 $\bar{X}_n$ 应用切比雪夫不等式：</p>
+        $$P\big(|\bar{X}_n-\bar{\mu}_n|\ge \varepsilon\big)\le \frac{\mathrm{Var}(\bar{X}_n)}{\varepsilon^2}\le \frac{C}{n\varepsilon^2}\xrightarrow{n\to\infty} 0$$
+        <p><strong>② 林德伯格–莱维 CLT 证明思路</strong>：令 $Y_i=\frac{X_i-\mu}{\sigma}$（$E(Y_i)=0, \mathrm{Var}(Y_i)=1$），其特征函数在 $0$ 附近泰勒展开为 $\varphi_Y(u)=1-\frac{u^2}{2}+o(u^2)$。则标准化和 $Z_n=\frac{1}{\sqrt{n}}\sum_{i=1}^n Y_i$ 的特征函数满足：</p>
+        $$\varphi_{Z_n}(t)=\left[\varphi_Y\!\left(\frac{t}{\sqrt{n}}\right)\right]^n=\left(1-\frac{t^2}{2n}+o\!\left(\frac{1}{n}\right)\right)^n \xrightarrow{n\to\infty} e^{-t^2/2}$$
+        <p>由于 $e^{-t^2/2}$ 正是标准正态分布 $N(0,1)$ 的特征函数，由列维连续性定理即得 $Z_n\xrightarrow{L}N(0,1)$。</p>
+      </div>
+    </details>
   </div>
 
   <!-- Interactive Visualization 4: CLT Live Sampler -->
@@ -949,6 +1115,16 @@
     <div class="text-xs text-slate-700 pt-1">
       <strong>分位数对称/倒数性质（下侧分位数记号）</strong>：$t_\alpha(n)=-t_{1-\alpha}(n)$；$F_\alpha(m,n)=\dfrac{1}{F_{1-\alpha}(n,m)}$。
     </div>
+    <details class="proof-box">
+      <summary>展开查看：正态抽样核心定理（正交变换法）证明</summary>
+      <div class="proof-body space-y-1.5">
+        <p>令标准化向量 $Z=(Z_1,\dots,Z_n)^T$，其中 $Z_i=\frac{x_i-\mu}{\sigma}\stackrel{\text{i.i.d.}}{\sim}N(0,1)$。构造第一行为 $(\frac{1}{\sqrt{n}},\dots,\frac{1}{\sqrt{n}})$ 的 $n\times n$ <strong>正交矩阵 $A$</strong>（如 Helmert 矩阵），令 $Y=AZ$：</p>
+        <p>① 因正交变换保持独立标准正态性，故 $Y_1,\dots,Y_n\stackrel{\text{i.i.d.}}{\sim}N(0,1)$ 且 $Y_1=\frac{1}{\sqrt{n}}\sum_{i=1}^n Z_i=\frac{\sqrt{n}(\bar{x}-\mu)}{\sigma}$；</p>
+        <p>② 由正交变换保长度 $\sum_{i=1}^n Y_i^2=\sum_{i=1}^n Z_i^2$，于是：</p>
+        $$\frac{(n-1)s^2}{\sigma^2}=\sum_{i=1}^n\left(\frac{x_i-\mu}{\sigma}-\frac{\bar{x}-\mu}{\sigma}\right)^2=\sum_{i=1}^n Z_i^2 - Y_1^2 = \sum_{i=2}^n Y_i^2$$
+        <p>③ 右端仅含 $Y_2,\dots,Y_n$，与 $Y_1$（即 $\bar{x}$）<strong>完全独立</strong>，且是 $n-1$ 个独立标准正态的平方和，故 $\frac{(n-1)s^2}{\sigma^2}\sim \chi^2(n-1)$，进而 $t$ 分布随之得证！</p>
+      </div>
+    </details>
   </div>
 
   <!-- Interactive Visualization 5: Three Great Sampling Distributions -->
@@ -1019,6 +1195,16 @@
         <li><span class="new4e-badge text-[11px] font-bold px-1.5 py-0.5 rounded mr-1">第四版新增 §6.4.4</span><strong>指数型分布族与 UMVUE</strong>：若 $p(x;\theta)=c(\theta)h(x)\exp\{\sum c_j(\theta)T_j(x)\}$ 且自然参数 $(c_1(\theta),\dots,c_k(\theta))$ 值域含 $k$ 维开矩形（满秩），则 $T$ 是<strong>完备充分统计量</strong>；由 Lehmann-Scheffé 定理，基于 $T$ 的无偏估计即为唯一 UMVUE！</li>
         <li><strong>C-R 不等式</strong>：对 $g(\theta)$ 的无偏估计 $T$，有 $\mathrm{Var}(T)\ge \dfrac{[g'(\theta)]^2}{nI(\theta)}$，其中费希尔信息量 $I(\theta)=E\!\left[\left(\frac{\partial \ln p}{\partial \theta}\right)^2\right]=-E\!\left[\frac{\partial^2 \ln p}{\partial \theta^2}\right]$。</li>
       </ul>
+      <details class="proof-box">
+        <summary>展开查看：克拉美–拉奥（C-R）不等式证明</summary>
+        <div class="proof-body space-y-1.5">
+          <p>记样本联合密度 $L(\theta)=\prod_{i=1}^n p(x_i;\theta)$，定义得分函数 $S=\frac{\partial \ln L(\theta)}{\partial \theta}$。在正则条件（积分与求导可交换）下：</p>
+          <p>① 对 $\int L(\theta)\,dx=1$ 求导得 $E(S)=0$，且由独立性 $\mathrm{Var}(S)=nI(\theta)$；</p>
+          <p>② 对无偏性 $\int T(x)L(\theta)\,dx=g(\theta)$ 两边关于 $\theta$ 求导得 $\mathrm{Cov}(T,S)=E(TS)=g'(\theta)$；</p>
+          <p>③ 由柯西–施瓦茨不等式 $[\mathrm{Cov}(T,S)]^2\le \mathrm{Var}(T)\mathrm{Var}(S)$ 即得：</p>
+          $$\mathrm{Var}(T)\ge \frac{[\mathrm{Cov}(T,S)]^2}{\mathrm{Var}(S)}=\frac{[g'(\theta)]^2}{nI(\theta)}$$
+        </div>
+      </details>
     </div>
   </div>
 
@@ -1118,6 +1304,27 @@
         <li><strong>第一类错误（拒真）</strong>：$\alpha=P(\text{拒绝 }H_0\mid H_0\text{为真})$；<strong>第二类错误（取伪）</strong>：$\beta=P(\text{接受 }H_0\mid H_1\text{为真})$。</li>
         <li><strong>$p$ 值判定（秒杀准则）</strong>：$p$ 值是「当 $H_0$ 为真时，观察到比当前样本更极端结果的概率」。<strong>若 $p\le \alpha$ 则拒绝 $H_0$，若 $p>\alpha$ 则不拒绝 $H_0$。</strong></li>
       </ul>
+      <details class="proof-box">
+        <summary>展开查看：双侧假设检验与置信区间的对偶性图示与证明</summary>
+        <div class="proof-body space-y-2">
+          <svg viewBox="0 0 320 96" class="w-full max-w-sm mx-auto h-auto rounded-lg border border-slate-200 bg-slate-50">
+            <line x1="20" y1="54" x2="300" y2="54" stroke="#475569" stroke-width="1.5"/>
+            <!-- CI bracket around xbar -->
+            <rect x="92" y="42" width="136" height="24" rx="4" fill="rgba(16,185,129,0.22)" stroke="#059669" stroke-width="1.6"/>
+            <circle cx="160" cy="54" r="3.5" fill="#4f46e5"/>
+            <text x="160" y="34" font-size="11" font-weight="700" fill="#3730a3" text-anchor="middle">x̄</text>
+            <text x="92" y="82" font-size="10" fill="#047857" text-anchor="middle">x̄ - c</text>
+            <text x="228" y="82" font-size="10" fill="#047857" text-anchor="middle">x̄ + c</text>
+            <text x="160" y="82" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">不拒绝 H₀（μ₀ 落入 CI）</text>
+            <!-- Rejected point outside -->
+            <circle cx="268" cy="54" r="3.5" fill="#e11d48"/>
+            <text x="268" y="34" font-size="10" font-weight="700" fill="#be123c" text-anchor="middle">μ₀ (拒绝)</text>
+          </svg>
+          <p>以 $\sigma$ 已知检验 $H_0:\mu=\mu_0$ vs $H_1:\mu\neq\mu_0$ 为例，令半宽 $c=u_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}$，则：</p>
+          $$\text{不拒绝 } H_0 \iff \left|\frac{\sqrt{n}(\bar{x}-\mu_0)}{\sigma}\right| \lt u_{1-\alpha/2} \iff |\bar{x}-\mu_0| \lt c \iff \mu_0 \in (\bar{x}-c,\ \bar{x}+c)$$
+          <p>因此，水平 $\alpha$ 下双侧检验不拒绝 $H_0$，当且仅当 $\mu_0$ 落在 $1-\alpha$ 双侧置信区间内。</p>
+        </div>
+      </details>
     </div>
 
     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
@@ -1230,6 +1437,14 @@
         <li>拒绝域始终为<strong>单侧右尾</strong>：$F \ge F_{1-\alpha}(r-1, n-r)$。</li>
         <li>若拒绝 $H_0$，进一步用 <strong>Tukey T法</strong>（等重复数）或 <strong>Scheffé S法</strong>（不等重复数）做多重比较。</li>
       </ul>
+      <details class="proof-box">
+        <summary>展开查看：平方和分解 $S_T = S_A + S_e$ 证明</summary>
+        <div class="proof-body space-y-1.5">
+          <p>将总离差拆成组内离差与组间离差之和：$y_{ij}-\bar{y}=(y_{ij}-\bar{y}_{i\cdot})+(\bar{y}_{i\cdot}-\bar{y})$，两边平方并对所有 $i,j$ 求和：</p>
+          $$S_T=\sum_{i=1}^r\sum_{j=1}^{n_i}(y_{ij}-\bar{y}_{i\cdot})^2+\sum_{i=1}^r n_i(\bar{y}_{i\cdot}-\bar{y})^2+2\sum_{i=1}^r(\bar{y}_{i\cdot}-\bar{y})\underbrace{\sum_{j=1}^{n_i}(y_{ij}-\bar{y}_{i\cdot})}_{=0}$$
+          <p>每组内样本离差之和恒为 $0$，故交叉项消失，立即得到 $S_T=S_e+S_A$。</p>
+        </div>
+      </details>
     </div>
 
     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
@@ -1243,6 +1458,15 @@
         <strong>期末高频易错点</strong>：$E(y_0)$ 的置信区间与新观测 $y_0$ 的预测区间：
         前者含 $\sqrt{\frac{1}{n}+\frac{(x_0-\bar{x})^2}{l_{xx}}}$，后者多一个 <strong>$1+$</strong>，即 $\sqrt{1+\frac{1}{n}+\frac{(x_0-\bar{x})^2}{l_{xx}}}$，故<strong>预测区间更宽</strong>！
       </div>
+      <details class="proof-box">
+        <summary>展开查看：最小二乘正规方程与回归估计推导</summary>
+        <div class="proof-body space-y-1.5">
+          <p>令残差平方和 $Q(\beta_0,\beta_1)=\sum_{i=1}^n (y_i-\beta_0-\beta_1 x_i)^2$，分别对 $\beta_0,\beta_1$ 求偏导并令为 $0$：</p>
+          <p>① $\frac{\partial Q}{\partial \beta_0}=-2\sum(y_i-\hat\beta_0-\hat\beta_1 x_i)=0 \implies \hat\beta_0=\bar{y}-\hat\beta_1\bar{x}$（回归线必过中心点 $(\bar{x},\bar{y})$）；</p>
+          <p>② 代入 $\frac{\partial Q}{\partial \beta_1}=-2\sum x_i\big[(y_i-\bar{y})-\hat\beta_1(x_i-\bar{x})\big]=0$，利用 $\sum(x_i-\bar{x})=0$ 化简得：</p>
+          $$\hat\beta_1\sum_{i=1}^n(x_i-\bar{x})^2=\sum_{i=1}^n(x_i-\bar{x})(y_i-\bar{y}) \implies \hat\beta_1=\frac{l_{xy}}{l_{xx}}$$
+        </div>
+      </details>
     </div>
   </div>
 
@@ -2950,6 +3174,11 @@ registerQuizzes("ch8", [
 document.addEventListener("DOMContentLoaded", () => {
   loadState();
   renderAllQuizzes();
+  document.querySelectorAll("details.proof-box").forEach(el => {
+    el.addEventListener("toggle", () => {
+      if (el.open) renderMathIn(el);
+    });
+  });
   // Ensure KaTeX deferred scripts are ready
   const start = () => {
     renderMathIn(document.getElementById("sidebar"));
