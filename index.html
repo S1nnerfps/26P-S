@@ -230,7 +230,7 @@
       </nav>
       <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
         <div class="font-semibold">本教材符号约定（重要）</div>
-        <p>茆诗松第四版统一采用<strong>下侧分位数</strong> $x_p$，满足 $F(x_p)=P(X\le x_p)=p$。例如 95% 双侧置信区间使用 $u_{1-\alpha/2}=u_{0.975}=1.96$。</p>
+        <p>茆诗松第四版统一采用<strong>下侧分位数</strong> $x_p$，满足 $F(x_p)=P(X\le x_p)=p$。例如 95% 双侧置信区间使用 $u_{1-\alpha/2}=u_{0.975}\approx 1.96$。</p>
       </div>
     </aside>
 
@@ -368,31 +368,34 @@
       <ul class="text-sm text-slate-700 space-y-1.5">
         <li><strong>德摩根定律</strong>：$\overline{A \cup B}=\bar{A}\cap\bar{B}$，$\overline{A \cap B}=\bar{A}\cup\bar{B}$。</li>
         <li><strong>公理化定义</strong>：非负性 $P(A)\ge 0$、规范性 $P(\Omega)=1$、<strong>可列可加性</strong>（两两互不相容时 $P(\bigcup_{i=1}^\infty A_i)=\sum_{i=1}^\infty P(A_i)$）。</li>
-        <li><strong>加法公式</strong>：$P(A\cup B)=P(A)+P(B)-P(AB)$；三事件及 $n$ 事件用容斥原理（如配对问题概率 $1-\frac{1}{2!}+\frac{1}{3!}-\cdots \to 1-e^{-1}\approx 0.6321$）。</li>
+        <li><strong>加法公式</strong>：$P(A\cup B)=P(A)+P(B)-P(AB)$；三事件及 $n$ 事件用容斥原理（如配对问题至少配对成功一次的概率 $1-\frac{1}{2!}+\frac{1}{3!}-\cdots \to 1-e^{-1}\approx 0.6321$）。</li>
       </ul>
     </div>
 
     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
       <h3 class="font-bold text-slate-900 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-indigo-600"></span>2. 排列组合与几何概型</h3>
       <ul class="text-sm text-slate-700 space-y-1.5">
-        <li><strong>四大计数</strong>：排列 $A_n^r$、组合 $\binom{n}{r}$、可重复排列 $n^r$、<strong>可重复组合</strong> $\binom{n+r-1}{r}$（$r$ 个无区别球入 $n$ 盒）。</li>
+        <li><strong>四大计数</strong>：排列 $A_n^r$、组合 $\binom{n}{r}$、可重复排列 $n^r$、<strong>可重复组合</strong> $\binom{n+r-1}{r}$（$r$ 个无区别球入 $n$ 个有区别盒，允许空盒）。</li>
         <li><strong>古典模型</strong>：超几何抽样、生日问题、盒子放球模型。</li>
-        <li><strong>几何概型</strong>：$P(A)=L(A)/L(\Omega)$（长度/面积/体积比），高频考点：<strong>会面问题</strong>、比丰投针（$p=\frac{2l}{\pi a}$）。</li>
+        <li><strong>几何概型</strong>：$P(A)=L(A)/L(\Omega)$（长度/面积/体积比），高频考点：<strong>会面问题</strong>、比丰投针（针长 $l\le$ 平行线距 $a$ 时，$p=\frac{2l}{\pi a}$）。</li>
       </ul>
     </div>
   </div>
 
   <div class="formula-box rounded-2xl p-5 space-y-3">
     <h3 class="font-bold text-slate-900">3. 条件概率、全概率公式与贝叶斯公式（期末计算大题常客）</h3>
+    <div class="text-sm text-slate-800 pb-2 border-b border-indigo-200/70">
+      <strong>条件概率与乘法公式</strong>：当 $P(B)>0$ 时，$P(A\mid B)=\dfrac{P(AB)}{P(B)}$，由此得乘法公式 $P(AB)=P(B)P(A\mid B)$（可推广至 $n$ 事件连乘）。
+    </div>
     <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-800">
       <div>
         <div class="font-semibold text-indigo-700 mb-1">全概率公式（由因推果）</div>
-        <p>设 $B_1,\dots,B_n$ 为样本空间 $\Omega$ 的一个分割（两两互斥且并集为 $\Omega$），则：</p>
+        <p>设 $B_1,\dots,B_n$ 为样本空间 $\Omega$ 的一个分割（两两互斥、并集为 $\Omega$，且 $P(B_i)>0$），则：</p>
         $$P(A)=\sum_{i=1}^{n} P(B_i)P(A\mid B_i)$$
       </div>
       <div>
         <div class="font-semibold text-indigo-700 mb-1">贝叶斯公式（执果索因）</div>
-        <p>已知结果 $A$ 发生，反推原因 $B_k$ 的后验概率：</p>
+        <p>在 $P(A)>0$ 且 $P(B_i)>0$ 下，已知结果 $A$ 发生，反推原因 $B_k$ 的后验概率：</p>
         $$P(B_k\mid A)=\frac{P(B_k)P(A\mid B_k)}{\sum_{i=1}^{n} P(B_i)P(A\mid B_i)}$$
       </div>
     </div>
@@ -451,6 +454,99 @@
     </div>
   </div>
 
+  <!-- Interactive Visualization 1B: Event Operations Venn Diagram -->
+  <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <span class="text-xs font-bold text-indigo-600 uppercase">交互可视化实验 · 教材 §1.1 事件运算与德摩根定律</span>
+        <h3 class="text-lg font-bold text-slate-900">事件运算维恩图与概率计算器</h3>
+      </div>
+      <div class="flex flex-wrap gap-1.5" id="ch1-venn-tabs">
+        <button onclick="setCh1Venn('union')" data-op="union" class="ch1-venn-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 text-white">$A\cup B$</button>
+        <button onclick="setCh1Venn('inter')" data-op="inter" class="ch1-venn-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">$A\cap B$</button>
+        <button onclick="setCh1Venn('diff')" data-op="diff" class="ch1-venn-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">$A - B$</button>
+        <button onclick="setCh1Venn('symdiff')" data-op="symdiff" class="ch1-venn-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">$A \triangle B$</button>
+        <button onclick="setCh1Venn('compA')" data-op="compA" class="ch1-venn-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">$\bar{A}$</button>
+        <button onclick="setCh1Venn('demorgan1')" data-op="demorgan1" class="ch1-venn-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">$\overline{A\cup B}$</button>
+        <button onclick="setCh1Venn('demorgan2')" data-op="demorgan2" class="ch1-venn-tab px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">$\overline{A\cap B}$</button>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-5 items-center">
+      <div class="lg:col-span-5 space-y-3">
+        <div>
+          <div class="flex justify-between text-xs font-medium text-slate-700 mb-1">
+            <span>$P(A)$</span><span id="venn-pa-val" class="font-bold text-indigo-700">0.45</span>
+          </div>
+          <input id="venn-pa" type="range" min="0.10" max="0.80" step="0.05" value="0.45" oninput="updateCh1Venn()" class="w-full" />
+        </div>
+        <div>
+          <div class="flex justify-between text-xs font-medium text-slate-700 mb-1">
+            <span>$P(B)$</span><span id="venn-pb-val" class="font-bold text-sky-700">0.50</span>
+          </div>
+          <input id="venn-pb" type="range" min="0.10" max="0.80" step="0.05" value="0.50" oninput="updateCh1Venn()" class="w-full" />
+        </div>
+        <div>
+          <div class="flex justify-between text-xs font-medium text-slate-700 mb-1">
+            <span>$P(AB)$</span><span id="venn-pab-val" class="font-bold text-emerald-700">0.20</span>
+          </div>
+          <input id="venn-pab" type="range" min="0.00" max="0.45" step="0.05" value="0.20" oninput="updateCh1Venn()" class="w-full" />
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+          <div id="venn-formula" class="font-semibold text-indigo-700"></div>
+          <div class="flex items-baseline justify-between">
+            <span class="text-slate-500">当前阴影事件概率</span>
+            <span id="venn-prob-val" class="text-xl font-extrabold text-indigo-700">0.75</span>
+          </div>
+          <div id="venn-note" class="text-slate-600 leading-relaxed pt-1 border-t border-slate-200"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col items-center">
+        <svg id="ch1-venn-svg" viewBox="0 0 360 220" class="w-full max-w-md h-auto rounded-xl border border-slate-200 bg-slate-50">
+          <defs>
+            <clipPath id="clip-A"><circle cx="142" cy="112" r="68" /></clipPath>
+            <clipPath id="clip-B"><circle cx="218" cy="112" r="68" /></clipPath>
+            <mask id="mask-notA">
+              <rect x="0" y="0" width="360" height="220" fill="white" />
+              <circle cx="142" cy="112" r="68" fill="black" />
+            </mask>
+            <mask id="mask-notB">
+              <rect x="0" y="0" width="360" height="220" fill="white" />
+              <circle cx="218" cy="112" r="68" fill="black" />
+            </mask>
+            <mask id="mask-notUnion">
+              <rect x="0" y="0" width="360" height="220" fill="white" />
+              <circle cx="142" cy="112" r="68" fill="black" />
+              <circle cx="218" cy="112" r="68" fill="black" />
+            </mask>
+            <mask id="mask-notInter">
+              <rect x="0" y="0" width="360" height="220" fill="white" />
+              <circle cx="218" cy="112" r="68" fill="black" clip-path="url(#clip-A)" />
+            </mask>
+          </defs>
+          <!-- Sample space background -->
+          <rect x="10" y="10" width="340" height="200" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+          <text x="22" y="30" font-size="13" font-weight="700" fill="#64748b">Ω (样本空间, P=1)</text>
+          <!-- Dynamic highlight layer -->
+          <g id="venn-highlight"></g>
+          <!-- Circle outlines -->
+          <circle cx="142" cy="112" r="68" fill="none" stroke="#4f46e5" stroke-width="2.2" />
+          <circle cx="218" cy="112" r="68" fill="none" stroke="#0284c7" stroke-width="2.2" />
+          <!-- Labels -->
+          <text x="108" y="106" font-size="15" font-weight="700" fill="#312e81" text-anchor="middle">A</text>
+          <text x="108" y="124" font-size="11" fill="#4338ca" text-anchor="middle" id="venn-lbl-onlyA">0.25</text>
+          <text x="180" y="106" font-size="12" font-weight="700" fill="#065f46" text-anchor="middle">AB</text>
+          <text x="180" y="124" font-size="11" fill="#047857" text-anchor="middle" id="venn-lbl-inter">0.20</text>
+          <text x="252" y="106" font-size="15" font-weight="700" fill="#0c4a6e" text-anchor="middle">B</text>
+          <text x="252" y="124" font-size="11" fill="#0369a1" text-anchor="middle" id="venn-lbl-onlyB">0.30</text>
+          <text x="336" y="198" font-size="11" fill="#64748b" text-anchor="end" id="venn-lbl-out">外部: 0.25</text>
+        </svg>
+        <p class="text-xs text-slate-500 mt-2 text-center">点击上方事件运算按钮，观察阴影区域变化及德摩根定律的几何等价性。</p>
+      </div>
+    </div>
+  </div>
+
   <!-- Chapter 1 Practice Exercises -->
   <div class="space-y-4">
     <h3 class="text-lg font-bold text-slate-900">第1章 期末高频练习题（点击选项即时判分）</h3>
@@ -478,7 +574,7 @@
         <li><strong>连续型核心</strong>：$F(x)=\int_{-\infty}^x p(t)\,dt$，单点概率 $P(X=a)=0$，故 $P(a\le X\le b)=F(b)-F(a)$。</li>
         <li><strong>随机变量函数 $Y=g(X)$</strong>：
           <br/>① 分布函数法（通用，尤其 $Y=X^2$ 等非单调变换）；
-          <br/>② 严格单调公式：$p_Y(y)=p_X[h(y)]\cdot |h'(y)|$，其中 $x=h(y)$。</li>
+          <br/>② 严格单调公式：若 $g$ 严格单调且反函数 $x=h(y)$ 导数 $h'(y)$ 连续，则在 $y$ 的取值区间 $(\alpha,\beta)$ 内 $p_Y(y)=p_X[h(y)]\cdot |h'(y)|$，其余处为 $0$（<strong>切勿漏写 $y$ 的范围！</strong>）。</li>
       </ul>
     </div>
 
@@ -504,9 +600,9 @@
     </div>
     <p>若密度函数 $p(x)=c\cdot k(x)$，其中 $c$ 是与 $x$ 无关的归一化常数，则称 $k(x)$ 为该分布的<strong>核</strong>。只要认出核的形式，就能直接写出积分 $\int k(x)\,dx = 1/c$：</p>
     <div class="grid sm:grid-cols-3 gap-2 pt-1 text-xs">
-      <div class="bg-white/80 p-2.5 rounded-lg border border-amber-200"><strong>正态核</strong>：$\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$，常数 $\frac{1}{\sqrt{2\pi}\sigma}$</div>
-      <div class="bg-white/80 p-2.5 rounded-lg border border-amber-200"><strong>Gamma 核</strong>：$x^{\alpha-1}e^{-\lambda x}\ (x>0)$，常数 $\frac{\lambda^\alpha}{\Gamma(\alpha)}$</div>
-      <div class="bg-white/80 p-2.5 rounded-lg border border-amber-200"><strong>Beta 核</strong>：$x^{a-1}(1-x)^{b-1}\ (0<x<1)$，常数 $\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}$</div>
+      <div class="bg-white/80 p-2.5 rounded-lg border border-amber-200"><strong>正态核</strong>：$\exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)\ (\sigma>0)$，常数 $\frac{1}{\sqrt{2\pi}\sigma}$</div>
+      <div class="bg-white/80 p-2.5 rounded-lg border border-amber-200"><strong>Gamma 核</strong>：$x^{\alpha-1}e^{-\lambda x}\ (x>0,\ \alpha,\lambda>0)$，常数 $\frac{\lambda^\alpha}{\Gamma(\alpha)}$</div>
+      <div class="bg-white/80 p-2.5 rounded-lg border border-amber-200"><strong>Beta 核</strong>：$x^{a-1}(1-x)^{b-1}\ (0 \lt x \lt 1,\ a,b>0)$，常数 $\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}$</div>
     </div>
   </div>
 
@@ -554,13 +650,15 @@
         </tr>
       </thead>
       <tbody>
-        <tr><td>二项分布</td><td>$b(n,p)$</td><td>$\binom{n}{k}p^k(1-p)^{n-k}$</td><td>$np$</td><td>$np(1-p)$</td><td>$n$大$p$小用泊松近似</td></tr>
-        <tr><td>泊松分布</td><td>$P(\lambda)$</td><td>$\frac{\lambda^k}{k!}e^{-\lambda}$</td><td>$\lambda$</td><td>$\lambda$</td><td>期望=方差；具可加性</td></tr>
+        <tr><td>二项分布</td><td>$b(n,p)$</td><td>$\binom{n}{k}p^k(1-p)^{n-k},\ k=0,1,\dots,n$</td><td>$np$</td><td>$np(1-p)$</td><td>$n$大$p$小用泊松近似</td></tr>
+        <tr><td>超几何分布</td><td>$h(n,N,M)$</td><td>$\frac{\binom{M}{k}\binom{N-M}{n-k}}{\binom{N}{n}}$</td><td>$n\frac{M}{N}$</td><td>$n\frac{M}{N}(1-\frac{M}{N})\frac{N-n}{N-1}$</td><td>不放回抽样；$N\gg n$ 近似二项</td></tr>
+        <tr><td>泊松分布</td><td>$P(\lambda)$</td><td>$\frac{\lambda^k}{k!}e^{-\lambda},\ k=0,1,2,\dots$</td><td>$\lambda$</td><td>$\lambda$</td><td>期望=方差；具可加性</td></tr>
         <tr><td>几何分布</td><td>$Ge(p)$</td><td>$(1-p)^{k-1}p,\ k\ge 1$</td><td>$1/p$</td><td>$(1-p)/p^2$</td><td><strong>离散无记忆性</strong></td></tr>
         <tr><td>均匀分布</td><td>$U(a,b)$</td><td>$\frac{1}{b-a},\ x\in(a,b)$</td><td>$\frac{a+b}{2}$</td><td>$\frac{(b-a)^2}{12}$</td><td>等可能连续模型</td></tr>
-        <tr><td>指数分布</td><td>$Exp(\lambda)$</td><td>$\lambda e^{-\lambda x},\ x>0$</td><td>$1/\lambda$</td><td>$1/\lambda^2$</td><td><strong>连续无记忆性</strong>；$Ga(1,\lambda)$</td></tr>
-        <tr><td>正态分布</td><td>$N(\mu,\sigma^2)$</td><td>$\frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$</td><td>$\mu$</td><td>$\sigma^2$</td><td>$3\sigma$准则: 68.3%/95.5%/99.7%</td></tr>
-        <tr><td>伽马分布</td><td>$Ga(\alpha,\lambda)$</td><td>$\frac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x}$</td><td>$\alpha/\lambda$</td><td>$\alpha/\lambda^2$</td><td>$\chi^2(n)=Ga(\frac{n}{2},\frac{1}{2})$</td></tr>
+        <tr><td>指数分布</td><td>$Exp(\lambda)$</td><td>$\lambda e^{-\lambda x},\ x>0$</td><td>$1/\lambda$</td><td>$1/\lambda^2$</td><td><strong>连续无记忆性</strong> $P(X>s+t\mid X>s)=P(X>t)$；$Ga(1,\lambda)$</td></tr>
+        <tr><td>正态分布</td><td>$N(\mu,\sigma^2)$</td><td>$\frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$</td><td>$\mu$</td><td>$\sigma^2$</td><td>$3\sigma$准则: 68.3%/95.4%/99.7%</td></tr>
+        <tr><td>伽马分布</td><td>$Ga(\alpha,\lambda)$</td><td>$\frac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x},\ x>0$</td><td>$\alpha/\lambda$</td><td>$\alpha/\lambda^2$</td><td>$\chi^2(n)=Ga(\frac{n}{2},\frac{1}{2})$</td></tr>
+        <tr><td>贝塔分布</td><td>$Be(a,b)$</td><td>$\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}x^{a-1}(1-x)^{b-1},\ 0 \lt x \lt 1$</td><td>$\frac{a}{a+b}$</td><td>$\frac{ab}{(a+b)^2(a+b+1)}$</td><td>二项分布的共轭先验（第6章必用）</td></tr>
       </tbody>
     </table>
   </div>
@@ -589,7 +687,7 @@
       <h3 class="font-bold text-slate-900">1. 边际分布、独立性与多维函数</h3>
       <ul class="text-sm text-slate-700 space-y-1.5">
         <li><strong>边际密度</strong>：$p_X(x)=\int_{-\infty}^{+\infty}p(x,y)\,dy$；独立 $\iff p(x,y)=p_X(x)p_Y(y)$（<strong>注意</strong>：支撑区域必须是矩形乘积区域！）。</li>
-        <li><strong>独立和的卷积与可加性</strong>：泊松、二项（同$p$）、正态、伽马（同$\lambda$）、卡方均具可加性。</li>
+        <li><strong>独立和的卷积与雅可比变换</strong>：独立时 $p_{X+Y}(z)=\int_{-\infty}^{+\infty}p_X(x)p_Y(z-x)\,dx$；泊松、二项（同$p$）、正态、伽马（同$\lambda$）、卡方均具可加性。一般二维可逆变换 $(U,V)=g(X,Y)$ 有 $p_{U,V}(u,v)=p_{X,Y}(x,y)\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$。</li>
         <li><strong>最大/最小值分布</strong>（$X_1,\dots,X_n$ i.i.d.）：
           $F_{\max}(y)=[F(y)]^n$，$F_{\min}(z)=1-[1-F(z)]^n$。
           <br/>高频结论：若 $X_i\stackrel{\text{i.i.d.}}{\sim}Exp(\lambda)$，则 $\min X_i\sim Exp(n\lambda)$。</li>
@@ -601,7 +699,7 @@
       <ul class="text-sm text-slate-700 space-y-1.5">
         <li><strong>协方差</strong>：$\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)$；
           $\mathrm{Var}(X\pm Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)\pm 2\mathrm{Cov}(X,Y)$。</li>
-        <li><strong>相关系数</strong>：$\rho=\frac{\mathrm{Cov}(X,Y)}{\sqrt{\mathrm{Var}(X)\mathrm{Var}(Y)}}$，满足 $|\rho|\le 1$；$|\rho|=1 \iff Y=aX+b$ 以概率 1 成立。</li>
+        <li><strong>相关系数</strong>：$\rho=\frac{\mathrm{Cov}(X,Y)}{\sqrt{\mathrm{Var}(X)\mathrm{Var}(Y)}}$，满足 $|\rho|\le 1$；$|\rho|=1 \iff$ 存在常数 $a\neq 0, b$ 使 $P(Y=aX+b)=1$（$\rho=1 \Leftrightarrow a>0$，$\rho=-1 \Leftrightarrow a\lt 0$）。</li>
         <li><strong>关系辨析</strong>：独立 $\Rightarrow$ 不相关（$\rho=0$），但反之一般不成立；<strong>二元正态分布</strong>下，独立 $\iff$ 不相关。</li>
       </ul>
     </div>
@@ -611,7 +709,10 @@
   <div class="formula-box rounded-2xl p-5 space-y-3">
     <div class="flex flex-wrap items-center gap-2">
       <span class="new4e-badge text-xs font-bold px-2.5 py-0.5 rounded-full">第四版新增重点 §3.5.2</span>
-      <h3 class="font-bold text-slate-900">3. 条件期望、重期望公式与全方差公式</h3>
+      <h3 class="font-bold text-slate-900">3. 条件分布、重期望公式与全方差公式</h3>
+    </div>
+    <div class="text-xs text-slate-700 pb-2 border-b border-indigo-200/70">
+      <strong>条件密度与条件期望</strong>：当 $p_Y(y)>0$ 时，$p_{X\mid Y}(x\mid y)=\dfrac{p(x,y)}{p_Y(y)}$，$E(X\mid Y=y)=\int_{-\infty}^{+\infty} x\,p_{X\mid Y}(x\mid y)\,dx$。
     </div>
     <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-800">
       <div>
@@ -688,11 +789,11 @@
   <!-- Core Knowledge Cards -->
   <div class="grid md:grid-cols-2 gap-4">
     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
-      <h3 class="font-bold text-slate-900">1. 两种收敛与特征函数</h3>
+      <h3 class="font-bold text-slate-900">1. 收敛关系与特征函数</h3>
       <ul class="text-sm text-slate-700 space-y-1.5">
-        <li><strong>收敛关系</strong>：依概率收敛（$X_n\xrightarrow{P} X$）$\Rightarrow$ 按分布收敛（$X_n\xrightarrow{L} X$）；当极限为<strong>常数 $c$</strong> 时二者等价。</li>
-        <li><strong>特征函数</strong>：$\varphi_X(t)=E(e^{itX})$ 必存在，且满足 $\varphi(0)=1, |\varphi(t)|\le 1$；独立和的特征函数等于乘积 $\varphi_{X+Y}(t)=\varphi_X(t)\varphi_Y(t)$。</li>
-        <li><strong>求矩神器</strong>：若 $E(|X|^k)<\infty$，则 $\varphi^{(k)}(0)=i^k E(X^k)$。</li>
+        <li><strong>收敛强弱链</strong>：几乎必然收敛（$X_n\xrightarrow{\text{a.s.}} X$）$\Rightarrow$ 依概率收敛（$X_n\xrightarrow{P} X$）$\Rightarrow$ 按分布收敛（$X_n\xrightarrow{L} X$）；当极限为<strong>常数 $c$</strong> 时，$P$ 与 $L$ 收敛等价。</li>
+        <li><strong>特征函数</strong>：$\varphi_X(t)=E(e^{itX})$ 必存在且唯一决定分布，满足 $\varphi(0)=1,\ |\varphi(t)|\le 1$、线性变换 $\varphi_{aX+b}(t)=e^{ibt}\varphi_X(at)$；独立和满足 $\varphi_{X+Y}(t)=\varphi_X(t)\varphi_Y(t)$。</li>
+        <li><strong>求矩神器</strong>：若 $E(|X|^k) \lt \infty$，则 $\varphi^{(k)}(0)=i^k E(X^k)$。</li>
       </ul>
     </div>
 
@@ -700,7 +801,8 @@
       <h3 class="font-bold text-slate-900">2. 大数定律（频率稳定于概率，均值稳定于期望）</h3>
       <ul class="text-sm text-slate-700 space-y-1.5">
         <li><strong>伯努利大数定律</strong>：频率 $n_A/n \xrightarrow{P} p$。</li>
-        <li><strong>切比雪夫 / 马尔可夫</strong>：不要求同分布，只需 $\frac{1}{n^2}\mathrm{Var}\!\left(\sum_{i=1}^n X_i\right)\to 0$。</li>
+        <li><strong>马尔可夫大数定律</strong>：不要求独立或同分布，若 $\frac{1}{n^2}\mathrm{Var}\!\left(\sum_{i=1}^n X_i\right)\to 0$，则 $\frac{1}{n}\sum_{i=1}^n X_i - \frac{1}{n}\sum_{i=1}^n E(X_i)\xrightarrow{P} 0$。</li>
+        <li><strong>切比雪夫大数定律</strong>：两两不相关且方差一致有界（$\mathrm{Var}(X_i)\le C$，或 $\frac{1}{n^2}\sum \mathrm{Var}(X_i)\to 0$），同样有 $\frac{1}{n}\sum X_i - \frac{1}{n}\sum E(X_i)\xrightarrow{P} 0$。</li>
         <li><strong>辛钦大数定律</strong>：i.i.d. 随机变量<strong>只需期望存在</strong>（无需方差存在），即有 $\bar{X}_n\xrightarrow{P}\mu$。</li>
       </ul>
     </div>
@@ -717,8 +819,8 @@
       </div>
       <div>
         <div class="font-semibold text-indigo-700 mb-1">棣莫弗–拉普拉斯 CLT（二项近似）</div>
-        <p>设 $S_n\sim b(n,p)$，则 $\frac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{L}N(0,1)$。</p>
-        <p class="text-xs text-slate-600 mt-1"><strong>连续性修正</strong>：$P(a\le S_n\le b)\approx \Phi\!\left(\frac{b+0.5-np}{\sqrt{npq}}\right)-\Phi\!\left(\frac{a-0.5-np}{\sqrt{npq}}\right)$。</p>
+        <p>设 $S_n\sim b(n,p)\ (0 \lt p \lt 1,\ q=1-p)$，则 $\frac{S_n-np}{\sqrt{npq}}\xrightarrow{L}N(0,1)$。</p>
+        <p class="text-xs text-slate-600 mt-1"><strong>连续性修正</strong>（$a,b$ 为整数）：$P(a\le S_n\le b)\approx \Phi\!\left(\frac{b+0.5-np}{\sqrt{npq}}\right)-\Phi\!\left(\frac{a-0.5-np}{\sqrt{npq}}\right)$。</p>
       </div>
     </div>
   </div>
@@ -814,7 +916,7 @@
     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
       <h3 class="font-bold text-slate-900">2. 充分统计量与因子分解定理</h3>
       <ul class="text-sm text-slate-700 space-y-1.5">
-        <li><strong>直观含义</strong>：给定 $T(X)=t$ 后，样本的条件分布不再依赖未知参数 $\theta$，说明 $T$ 提取了样本中关于 $\theta$ 的全部信息。</li>
+        <li><strong>直观含义</strong>：给定 $T(x)=t$ 后，样本的条件分布不再依赖未知参数 $\theta$，说明 $T$ 提取了样本中关于 $\theta$ 的全部信息。</li>
         <li><strong>奈曼因子分解定理（§5.5.2）</strong>：$T(x)$ 是 $\theta$ 的充分统计量 $\iff$ 样本联合密度（或分布列）可分解为：
           $$p(x_1,\dots,x_n;\theta)=g\big(T(x_1,\dots,x_n),\theta\big)\cdot h(x_1,\dots,x_n)$$
         </li>
@@ -841,7 +943,7 @@
       <div class="bg-white/85 p-3 rounded-xl border border-indigo-100">
         <div class="font-semibold text-indigo-700 mb-1">③ 未知方差与 $t$ 分布</div>
         $$\frac{\sqrt{n}(\bar{x}-\mu)}{s}\sim t(n-1)$$
-        <div class="text-xs text-slate-600 text-center">两独立总体方差比服从 $F(n_1-1,n_2-1)$</div>
+        <div class="text-xs text-slate-600 text-center">两独立正态样本方差标准化比 $\frac{s_1^2/\sigma_1^2}{s_2^2/\sigma_2^2}\sim F(n_1-1,n_2-1)$</div>
       </div>
     </div>
     <div class="text-xs text-slate-700 pt-1">
@@ -914,8 +1016,8 @@
       <h3 class="font-bold text-slate-900">2. 优良性、UMVUE 与 C-R 下界</h3>
       <ul class="text-sm text-slate-700 space-y-1.5">
         <li><strong>四大标准</strong>：无偏性 $E(\hat\theta)=\theta$、有效性（方差小）、均方误差 $\mathrm{MSE}=\mathrm{Var}+\text{Bias}^2$、相合性 $\hat\theta_n\xrightarrow{P}\theta$。</li>
-        <li><span class="new4e-badge text-[11px] font-bold px-1.5 py-0.5 rounded mr-1">第四版新增 §6.4.4</span><strong>指数型分布族与 UMVUE</strong>：若 $p(x;\theta)=c(\theta)h(x)\exp\{\sum c_j(\theta)T_j(x)\}$ 且参数空间含内点，则 $T$ 是<strong>完备充分统计量</strong>；由 Lehmann-Scheffé 定理，基于 $T$ 的无偏估计即为唯一 UMVUE！</li>
-        <li><strong>C-R 不等式</strong>：$\mathrm{Var}(T)\ge \dfrac{[g'(\theta)]^2}{nI(\theta)}$，其中费希尔信息量 $I(\theta)=E\!\left[\left(\frac{\partial \ln p}{\partial \theta}\right)^2\right]=-E\!\left[\frac{\partial^2 \ln p}{\partial \theta^2}\right]$。</li>
+        <li><span class="new4e-badge text-[11px] font-bold px-1.5 py-0.5 rounded mr-1">第四版新增 §6.4.4</span><strong>指数型分布族与 UMVUE</strong>：若 $p(x;\theta)=c(\theta)h(x)\exp\{\sum c_j(\theta)T_j(x)\}$ 且自然参数 $(c_1(\theta),\dots,c_k(\theta))$ 值域含 $k$ 维开矩形（满秩），则 $T$ 是<strong>完备充分统计量</strong>；由 Lehmann-Scheffé 定理，基于 $T$ 的无偏估计即为唯一 UMVUE！</li>
+        <li><strong>C-R 不等式</strong>：对 $g(\theta)$ 的无偏估计 $T$，有 $\mathrm{Var}(T)\ge \dfrac{[g'(\theta)]^2}{nI(\theta)}$，其中费希尔信息量 $I(\theta)=E\!\left[\left(\frac{\partial \ln p}{\partial \theta}\right)^2\right]=-E\!\left[\frac{\partial^2 \ln p}{\partial \theta^2}\right]$。</li>
       </ul>
     </div>
   </div>
@@ -960,9 +1062,9 @@
         <div>
           <label class="block text-xs font-medium text-slate-700 mb-1.5">置信水平 $1-\alpha$</label>
           <select id="ch6-conf" onchange="runCh6CI()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-            <option value="0.90">90%（$u_{0.95}=1.645$）</option>
-            <option value="0.95" selected>95%（$u_{0.975}=1.960$）</option>
-            <option value="0.99">99%（$u_{0.995}=2.576$）</option>
+            <option value="0.90">90%（u₀.₉₅ = 1.645）</option>
+            <option value="0.95" selected>95%（u₀.₉₇₅ = 1.960）</option>
+            <option value="0.99">99%（u₀.₉₉₅ = 2.576）</option>
           </select>
         </div>
         <div>
@@ -1229,7 +1331,7 @@
       <h3 class="font-bold text-indigo-700">第1–2章：概率与一维分布</h3>
       <ul class="space-y-1.5 text-xs text-slate-700">
         <li>• <strong>贝叶斯</strong>：$P(B_k\mid A)=\dfrac{P(B_k)P(A\mid B_k)}{\sum_i P(B_i)P(A\mid B_i)}$</li>
-        <li>• <strong>马尔可夫（4版新）</strong>：$P(X\ge a)\le \dfrac{E(X)}{a}\ (X\ge 0)$</li>
+        <li>• <strong>马尔可夫（4版新）</strong>：$P(X\ge a)\le \dfrac{E(X)}{a}\ (X\ge 0,\ a>0)$</li>
         <li>• <strong>切比雪夫</strong>：$P(|X-\mu|\ge \varepsilon)\le \dfrac{\sigma^2}{\varepsilon^2}$</li>
         <li>• <strong>单调变换</strong>：$p_Y(y)=p_X[h(y)]|h'(y)|$</li>
         <li>• <strong>Gamma 核</strong>：$\int_0^\infty x^{\alpha-1}e^{-\lambda x}dx=\dfrac{\Gamma(\alpha)}{\lambda^\alpha}$</li>
@@ -1252,7 +1354,7 @@
       <ul class="space-y-1.5 text-xs text-slate-700">
         <li>• <strong>三大枢轴量</strong>：$\frac{\sqrt{n}(\bar{x}-\mu)}{\sigma}\sim N(0,1)$；$\frac{(n-1)s^2}{\sigma^2}\sim\chi^2(n-1)$；$\frac{\sqrt{n}(\bar{x}-\mu)}{s}\sim t(n-1)$</li>
         <li>• <strong>因子分解</strong>：$p(x;\theta)=g(T(x),\theta)h(x)$</li>
-        <li>• <strong>C-R 下界</strong>：$\mathrm{Var}(T)\ge \dfrac{[g'(\theta)]^2}{nI(\theta)}$，$I(\theta)=-E\left[\frac{\partial^2 \ln p}{\partial \theta^2}\right]$</li>
+        <li>• <strong>C-R 下界</strong>：对 $g(\theta)$ 的无偏估计 $T$，$\mathrm{Var}(T)\ge \dfrac{[g'(\theta)]^2}{nI(\theta)}$，$I(\theta)=-E\left[\frac{\partial^2 \ln p}{\partial \theta^2}\right]$</li>
         <li>• <strong>共轭后验</strong>：Beta-二项 $\to Be(a+x,b+n-x)$；Gamma-泊松 $\to Ga(\alpha+\sum x_i,\lambda+n)$</li>
         <li>• <strong>比例样本量</strong>：$n\ge \left(\dfrac{u_{1-\alpha/2}}{2d_0}\right)^2$</li>
       </ul>
@@ -1445,55 +1547,68 @@ function registerQuizzes(chapterId, questions) {
   container.dataset.qids = JSON.stringify(questions.map(q => q.id));
 }
 
+function buildQuizCardHtml(qid, qi) {
+  const q = QUIZ_BANK[qid];
+  const saved = appState.quizAnswers[qid];
+  const letters = ["A", "B", "C", "D"];
+  const optsHtml = q.options.map((opt, oi) => {
+    let cls = "border-slate-200 bg-white text-slate-800";
+    if (saved) {
+      if (oi === q.answer) cls = "selected-correct font-medium";
+      else if (oi === saved.selected && oi !== q.answer) cls = "selected-wrong";
+    }
+    return `
+      <button onclick="answerQuiz('${qid}', ${oi})" ${saved ? 'disabled' : ''} class="quiz-option w-full text-left px-3.5 py-2.5 rounded-xl border text-sm flex items-start gap-2.5 ${cls}">
+        <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${letters[oi]}</span>
+        <span class="flex-1">${opt}</span>
+      </button>`;
+  }).join("");
+
+  const statusBadge = saved
+    ? (saved.correct
+      ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">回答正确</span>`
+      : `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">答错了 · 正确答案 ${letters[q.answer]}</span>`)
+    : `<span class="text-xs text-slate-400">未作答</span>`;
+
+  return `
+    <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3" id="card-${qid}" data-qi="${qi}">
+      <div class="flex items-start justify-between gap-2">
+        <div class="text-sm font-semibold text-slate-900 leading-relaxed">
+          <span class="inline-block px-2 py-0.5 mr-1.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold">例题 ${qi + 1}</span>
+          ${q.tag ? `<span class="inline-block px-2 py-0.5 mr-1.5 rounded bg-slate-100 text-slate-600 text-xs">${q.tag}</span>` : ""}
+          ${q.stem}
+        </div>
+        <div class="shrink-0">${statusBadge}</div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-2">${optsHtml}</div>
+      <div class="flex items-center justify-between pt-1">
+        <button onclick="toggleSolution('${qid}')" class="text-xs font-medium text-indigo-600 hover:text-indigo-800">
+          ${saved ? '隐藏/展开详细解析 ▾' : '查看解析 ▾'}
+        </button>
+        ${saved ? `<button onclick="retryQuiz('${qid}')" class="text-xs text-slate-400 hover:text-slate-600">重做本题</button>` : ''}
+      </div>
+      <div id="sol-${qid}" class="${saved ? '' : 'hidden'} p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed space-y-1.5">
+        <div class="font-semibold text-slate-900">【详解】</div>
+        <div>${q.solution}</div>
+      </div>
+    </div>`;
+}
+
 function renderQuizContainer(container) {
   const qids = JSON.parse(container.dataset.qids || "[]");
-  container.innerHTML = qids.map((qid, qi) => {
-    const q = QUIZ_BANK[qid];
-    const saved = appState.quizAnswers[qid];
-    const letters = ["A", "B", "C", "D"];
-    const optsHtml = q.options.map((opt, oi) => {
-      let cls = "border-slate-200 bg-white text-slate-800";
-      if (saved) {
-        if (oi === q.answer) cls = "selected-correct font-medium";
-        else if (oi === saved.selected && oi !== q.answer) cls = "selected-wrong";
-      }
-      return `
-        <button onclick="answerQuiz('${qid}', ${oi})" ${saved ? 'disabled' : ''} class="quiz-option w-full text-left px-3.5 py-2.5 rounded-xl border text-sm flex items-start gap-2.5 ${cls}">
-          <span class="w-5 h-5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${letters[oi]}</span>
-          <span class="flex-1">${opt}</span>
-        </button>`;
-    }).join("");
-
-    const statusBadge = saved
-      ? (saved.correct
-        ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">回答正确</span>`
-        : `<span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800">答错了 · 正确答案 ${letters[q.answer]}</span>`)
-      : `<span class="text-xs text-slate-400">未作答</span>`;
-
-    return `
-      <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3" id="card-${qid}">
-        <div class="flex items-start justify-between gap-2">
-          <div class="text-sm font-semibold text-slate-900 leading-relaxed">
-            <span class="inline-block px-2 py-0.5 mr-1.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold">例题 ${qi + 1}</span>
-            ${q.tag ? `<span class="inline-block px-2 py-0.5 mr-1.5 rounded bg-slate-100 text-slate-600 text-xs">${q.tag}</span>` : ""}
-            ${q.stem}
-          </div>
-          <div class="shrink-0">${statusBadge}</div>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-2">${optsHtml}</div>
-        <div class="flex items-center justify-between pt-1">
-          <button onclick="toggleSolution('${qid}')" class="text-xs font-medium text-indigo-600 hover:text-indigo-800">
-            ${saved ? '隐藏/展开详细解析 ▾' : '查看解析 ▾'}
-          </button>
-          ${saved ? `<button onclick="retryQuiz('${qid}')" class="text-xs text-slate-400 hover:text-slate-600">重做本题</button>` : ''}
-        </div>
-        <div id="sol-${qid}" class="${saved ? '' : 'hidden'} p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed space-y-1.5">
-          <div class="font-semibold text-slate-900">【详解】</div>
-          <div>${q.solution}</div>
-        </div>
-      </div>`;
-  }).join("");
+  container.innerHTML = qids.map((qid, qi) => buildQuizCardHtml(qid, qi)).join("");
   renderMathIn(container);
+}
+
+function rerenderQuizCard(qid) {
+  const card = document.getElementById(`card-${qid}`);
+  if (!card) return;
+  const qi = parseInt(card.dataset.qi || "0", 10);
+  const tmp = document.createElement("div");
+  tmp.innerHTML = buildQuizCardHtml(qid, qi).trim();
+  const newCard = tmp.firstElementChild;
+  card.replaceWith(newCard);
+  renderMathIn(newCard);
 }
 
 function renderAllQuizzes() {
@@ -1506,16 +1621,14 @@ function answerQuiz(qid, idx) {
   if (!q) return;
   appState.quizAnswers[qid] = { selected: idx, correct: idx === q.answer };
   saveState();
-  const card = document.getElementById(`card-${qid}`);
-  if (card && card.parentElement) renderQuizContainer(card.parentElement);
+  rerenderQuizCard(qid);
   updateProgressUI();
 }
 
 function retryQuiz(qid) {
   delete appState.quizAnswers[qid];
   saveState();
-  const card = document.getElementById(`card-${qid}`);
-  if (card && card.parentElement) renderQuizContainer(card.parentElement);
+  rerenderQuizCard(qid);
   updateProgressUI();
 }
 
@@ -1644,7 +1757,101 @@ function updateCh1Bayes() {
   }
 }
 
-registerPageInit("page-1", () => { updateCh1Bayes(); });
+// ==================== CH1B: INTERACTIVE VENN DIAGRAM ====================
+let ch1VennOp = "union";
+
+function setCh1Venn(op) {
+  ch1VennOp = op;
+  document.querySelectorAll(".ch1-venn-tab").forEach(btn => {
+    const active = btn.getAttribute("data-op") === op;
+    btn.className = `ch1-venn-tab px-2.5 py-1 rounded-lg text-xs font-semibold transition ${active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+  });
+  updateCh1Venn();
+}
+
+function updateCh1Venn() {
+  const paSlider = document.getElementById("venn-pa");
+  const pbSlider = document.getElementById("venn-pb");
+  const pabSlider = document.getElementById("venn-pab");
+  if (!paSlider || !pbSlider || !pabSlider) return;
+
+  const pa = parseFloat(paSlider.value);
+  const pb = parseFloat(pbSlider.value);
+  const minPab = Math.max(0, +(pa + pb - 1).toFixed(2));
+  const maxPab = Math.min(pa, pb);
+  pabSlider.min = minPab.toFixed(2);
+  pabSlider.max = maxPab.toFixed(2);
+  let pab = parseFloat(pabSlider.value);
+  if (pab < minPab) { pab = minPab; pabSlider.value = pab.toFixed(2); }
+  if (pab > maxPab) { pab = maxPab; pabSlider.value = pab.toFixed(2); }
+
+  const onlyA = Math.max(0, pa - pab);
+  const onlyB = Math.max(0, pb - pab);
+  const union = Math.min(1, pa + pb - pab);
+  const outside = Math.max(0, 1 - union);
+
+  document.getElementById("venn-pa-val").textContent = pa.toFixed(2);
+  document.getElementById("venn-pb-val").textContent = pb.toFixed(2);
+  document.getElementById("venn-pab-val").textContent = pab.toFixed(2);
+  document.getElementById("venn-lbl-onlyA").textContent = onlyA.toFixed(2);
+  document.getElementById("venn-lbl-inter").textContent = pab.toFixed(2);
+  document.getElementById("venn-lbl-onlyB").textContent = onlyB.toFixed(2);
+  document.getElementById("venn-lbl-out").textContent = `外部: ${outside.toFixed(2)}`;
+
+  const hi = document.getElementById("venn-highlight");
+  let svg = "", formula = "", prob = 0, note = "";
+  const fill = "rgba(79,70,229,0.26)";
+
+  if (ch1VennOp === "union") {
+    svg = `<circle cx="142" cy="112" r="68" fill="${fill}"/><circle cx="218" cy="112" r="68" fill="${fill}" mask="url(#mask-notA)"/>`;
+    formula = "$P(A\\cup B)=P(A)+P(B)-P(AB)$";
+    prob = union;
+    note = "加法公式：至少有一个事件发生，扣除重叠部分避免重复计算。";
+  } else if (ch1VennOp === "inter") {
+    svg = `<circle cx="218" cy="112" r="68" fill="rgba(16,185,129,0.34)" clip-path="url(#clip-A)"/>`;
+    formula = "$P(A\\cap B)=P(AB)$";
+    prob = pab;
+    note = Math.abs(pab - pa * pb) < 0.005
+      ? "当前 $P(AB) \\approx P(A)P(B)$，$A,B$ 近似相互独立！"
+      : `若 $A,B$ 独立，应有 $P(AB)=P(A)P(B)=${(pa * pb).toFixed(3)}$。`;
+  } else if (ch1VennOp === "diff") {
+    svg = `<circle cx="142" cy="112" r="68" fill="${fill}" mask="url(#mask-notB)"/>`;
+    formula = "$P(A-B)=P(A\\bar{B})=P(A)-P(AB)$";
+    prob = onlyA;
+    note = "事件 $A$ 发生且 $B$ 不发生。";
+  } else if (ch1VennOp === "symdiff") {
+    svg = `<circle cx="142" cy="112" r="68" fill="${fill}" mask="url(#mask-notB)"/><circle cx="218" cy="112" r="68" fill="${fill}" mask="url(#mask-notA)"/>`;
+    formula = "$P(A\\triangle B)=P(A)+P(B)-2P(AB)$";
+    prob = onlyA + onlyB;
+    note = "对称差：$A,B$ 中恰有一个发生。";
+  } else if (ch1VennOp === "compA") {
+    svg = `<rect x="10" y="10" width="340" height="200" rx="12" fill="${fill}" mask="url(#mask-notA)"/>`;
+    formula = "$P(\\bar{A})=1-P(A)$";
+    prob = 1 - pa;
+    note = "对立事件概率公式：正难则反，求“至少一个”常先算对立面。";
+  } else if (ch1VennOp === "demorgan1") {
+    svg = `<rect x="10" y="10" width="340" height="200" rx="12" fill="${fill}" mask="url(#mask-notUnion)"/>`;
+    formula = "$P(\\overline{A\\cup B})=P(\\bar{A}\\cap\\bar{B})=1-P(A\\cup B)$";
+    prob = outside;
+    note = "德摩根定律①：“$A,B$ 都不发生”等价于“并集的对立事件”。";
+  } else {
+    svg = `<rect x="10" y="10" width="340" height="200" rx="12" fill="${fill}" mask="url(#mask-notInter)"/>`;
+    formula = "$P(\\overline{A\\cap B})=P(\\bar{A}\\cup\\bar{B})=1-P(AB)$";
+    prob = 1 - pab;
+    note = "德摩根定律②：“不同时发生”等价于“至少有一个不发生”。";
+  }
+
+  hi.innerHTML = svg;
+  const fEl = document.getElementById("venn-formula");
+  const nEl = document.getElementById("venn-note");
+  fEl.innerHTML = formula;
+  document.getElementById("venn-prob-val").textContent = prob.toFixed(2);
+  nEl.innerHTML = note;
+  renderMathIn(fEl);
+  renderMathIn(nEl);
+}
+
+registerPageInit("page-1", () => { updateCh1Bayes(); updateCh1Venn(); });
 
 // ==================== CH2: DISTRIBUTION LAB ====================
 let ch2Dist = "normal";
@@ -1720,7 +1927,7 @@ function updateCh2Chart() {
       labels.push(x.toFixed(1));
       data.push(normalPDF(x, mu, sigma));
     }
-    note = `3σ 准则：落在 $[${(mu-sigma).toFixed(1)}, ${(mu+sigma).toFixed(1)}]$ 概率 68.3%，$[${(mu-2*sigma).toFixed(1)}, ${(mu+2*sigma).toFixed(1)}]$ 概率 95.5%。`;
+    note = `3σ 准则：落在 $[${(mu-sigma).toFixed(1)}, ${(mu+sigma).toFixed(1)}]$ 概率 68.3%，$[${(mu-2*sigma).toFixed(1)}, ${(mu+2*sigma).toFixed(1)}]$ 概率 95.4%。`;
   } else if (ch2Dist === "binomial") {
     type = "bar";
     const { n, p } = ch2Params.binomial;
@@ -1730,7 +1937,7 @@ function updateCh2Chart() {
       data.push(comb(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k));
     }
     bgColors = "rgba(79,70,229,0.75)";
-    note = `当 $n$ 较大且 $p$ 很小时，可用泊松分布 $P(${mean.toFixed(2)})$ 近似；$np\\ge 5$ 时趋近正态分布。`;
+    note = `当 $n$ 较大且 $p$ 很小时，可用泊松分布 $P(${mean.toFixed(2)})$ 近似；$np\\ge 5$ 且 $n(1-p)\\ge 5$ 时趋近正态分布。`;
   } else if (ch2Dist === "poisson") {
     type = "bar";
     const { lambda } = ch2Params.poisson;
@@ -1754,7 +1961,9 @@ function updateCh2Chart() {
   } else if (ch2Dist === "gamma") {
     const { alpha, lambda } = ch2Params.gamma;
     mean = alpha / lambda; vari = alpha / (lambda * lambda);
-    for (let x = 0.05; x <= 20; x += 0.25) {
+    const maxX = Math.max(20, Math.ceil(mean + 4 * Math.sqrt(vari)));
+    const step = maxX / 80;
+    for (let x = 0.05; x <= maxX; x += step) {
       labels.push(x.toFixed(2));
       data.push(gammaPDF(x, alpha, lambda));
     }
@@ -1820,13 +2029,13 @@ registerQuizzes("ch1", [
   {
     id: "q1_3", tag: "几何概型·会面问题",
     stem: "两人约定在 12:00–13:00 之间随机到达某地会面，先到者等候 15 分钟即离去，则两人能会面的概率为：",
-    options: ["$1/4$", "$7/16$", "$9/16$", "$3/4$"],
-    answer: 1,
+    options: ["$1/4$", "$9/16$", "$3/4$", "$7/16$"],
+    answer: 3,
     solution: "以小时为单位，样本空间为 $[0,1]\\times[0,1]$（面积 $1$）。不能会面的区域为 $|x-y|>1/4$，是两个直角边为 $3/4$ 的等腰直角三角形，总面积为 $2\\times\\frac{1}{2}\\times(\\frac{3}{4})^2=\\frac{9}{16}$。故能会面的概率为 $1-\\frac{9}{16}=\\frac{7}{16}$。"
   },
   {
     id: "q1_4", tag: "概念辨析",
-    stem: "若事件 $A,B$ 满足 $0<P(A)<1$ 且 $0<P(B)<1$，则下列说法正确的是：",
+    stem: "若事件 $A,B$ 满足 $0 \\lt P(A) \\lt 1$ 且 $0 \\lt P(B) \\lt 1$，则下列说法正确的是：",
     options: [
       "若 $A,B$ 互不相容，则 $A,B$ 必相互独立",
       "若 $A,B$ 相互独立，则 $A,B$ 必互不相容",
@@ -1842,22 +2051,22 @@ registerQuizzes("ch2", [
   {
     id: "q2_1", tag: "第四版新增·马尔可夫不等式",
     stem: "设非负随机变量 $X$ 满足 $E(X)=5$，利用马尔可夫不等式可得 $P(X\\ge 20)$ 的上界为：",
-    options: ["$0.25$", "$0.20$", "$0.50$", "$0.05$"],
-    answer: 0,
+    options: ["$0.20$", "$0.50$", "$0.25$", "$0.05$"],
+    answer: 2,
     solution: "由教材 §2.2.4 马尔可夫不等式，对非负随机变量 $X$ 与 $a=20>0$，有 $P(X\\ge 20)\\le \\frac{E(X)}{20}=\\frac{5}{20}=0.25$。"
   },
   {
     id: "q2_2", tag: "正态分布标准化",
-    stem: "设 $X\\sim N(2, 9)$，已知标准正态分布下侧分位数 $\\Phi(1)=0.8413$，则 $P(-1 < X \\le 5)$ 约为：",
-    options: ["$0.6826$", "$0.8413$", "$0.9545$", "$0.3413$"],
-    answer: 0,
-    solution: "注意 $N(2,9)$ 的标准差为 $\\sigma=3$（不是 $9$！）。标准化得 $P(-1<X\\le 5)=P(-1<\\frac{X-2}{3}\\le 1)=\\Phi(1)-\\Phi(-1)=2\\Phi(1)-1=2\\times 0.8413-1=0.6826$。"
+    stem: "设 $X\\sim N(2, 9)$，已知标准正态分布函数值 $\\Phi(1)=0.8413$，则 $P(-1 \\lt X \\le 5)$ 约为：",
+    options: ["$0.8413$", "$0.6826$", "$0.9545$", "$0.3413$"],
+    answer: 1,
+    solution: "注意 $N(2,9)$ 的标准差为 $\\sigma=3$（不是 $9$！）。标准化得 $P(-1 \\lt X\\le 5)=P(-1 \\lt \\frac{X-2}{3}\\le 1)=\\Phi(1)-\\Phi(-1)=2\\Phi(1)-1=2\\times 0.8413-1=0.6826$。"
   },
   {
     id: "q2_3", tag: "第四版重点·分布的核",
     stem: "设连续随机变量 $X$ 的密度函数为 $p(x)=c\\cdot x^2 e^{-3x}\\ (x>0)$，利用分布的核可知归一化常数 $c$ 等于：",
-    options: ["$27/2$", "$9/2$", "$27$", "$9$"],
-    answer: 0,
+    options: ["$9/2$", "$27$", "$9$", "$27/2$"],
+    answer: 3,
     solution: "核 $k(x)=x^{3-1}e^{-3x}\\ (x>0)$ 对应伽马分布 $Ga(\\alpha=3,\\lambda=3)$。故归一化常数 $c=\\frac{\\lambda^\\alpha}{\\Gamma(\\alpha)}=\\frac{3^3}{\\Gamma(3)}=\\frac{27}{2!}=\\frac{27}{2}$。"
   },
   {
@@ -2062,15 +2271,15 @@ registerQuizzes("ch3", [
   {
     id: "q3_1", tag: "独立性与最小值分布",
     stem: "某串联系统由 3 个独立同分布的元件组成，每个元件寿命服从 $Exp(0.2)$，则该系统寿命服从：",
-    options: ["$Exp(0.6)$", "$Exp(0.2/3)$", "$Ga(3, 0.2)$", "$Exp(0.008)$"],
-    answer: 0,
+    options: ["$Exp(0.2/3)$", "$Exp(0.6)$", "$Ga(3, 0.2)$", "$Exp(0.008)$"],
+    answer: 1,
     solution: "串联系统寿命 $T=\\min(X_1,X_2,X_3)$。由最小值分布公式 $P(T>t)=[P(X_1>t)]^3=(e^{-0.2t})^3=e^{-0.6t}$，故 $T\\sim Exp(0.6)$。"
   },
   {
     id: "q3_2", tag: "方差运算与协方差",
     stem: "设 $\\mathrm{Var}(X)=4, \\mathrm{Var}(Y)=9$，相关系数 $\\rho_{XY}=-0.5$，则 $\\mathrm{Var}(X-Y)$ 等于：",
-    options: ["$19$", "$7$", "$13$", "$25$"],
-    answer: 0,
+    options: ["$7$", "$13$", "$25$", "$19$"],
+    answer: 3,
     solution: "先求协方差：$\\mathrm{Cov}(X,Y)=\\rho\\sqrt{\\mathrm{Var}(X)\\mathrm{Var}(Y)}=-0.5\\times 2\\times 3=-3$。故 $\\mathrm{Var}(X-Y)=\\mathrm{Var}(X)+\\mathrm{Var}(Y)-2\\mathrm{Cov}(X,Y)=4+9-2(-3)=19$。"
   },
   {
@@ -2083,8 +2292,8 @@ registerQuizzes("ch3", [
   {
     id: "q3_4", tag: "二元正态条件分布",
     stem: "设 $(X,Y)\\sim N(0,0,1,4,0.5)$，则条件期望 $E(Y\\mid X=2)$ 与条件方差 $\\mathrm{Var}(Y\\mid X=2)$ 分别为：",
-    options: ["$2$ 和 $3$", "$1$ 和 $3$", "$2$ 和 $1$", "$1$ 和 $2$"],
-    answer: 0,
+    options: ["$1$ 和 $3$", "$2$ 和 $1$", "$2$ 和 $3$", "$1$ 和 $2$"],
+    answer: 2,
     solution: "这里 $\\mu_1=\\mu_2=0, \\sigma_1=1, \\sigma_2=2, \\rho=0.5$。故 $E(Y\\mid X=2)=0+0.5\\times\\frac{2}{1}\\times(2-0)=2$；$\\mathrm{Var}(Y\\mid X=2)=\\sigma_2^2(1-\\rho^2)=4(1-0.25)=3$。"
   }
 ]);
@@ -2093,8 +2302,8 @@ registerQuizzes("ch4", [
   {
     id: "q4_1", tag: "特征函数求矩",
     stem: "已知随机变量 $X$ 的特征函数为 $\\varphi(t)=e^{2it - 4t^2}$，则 $E(X)$ 与 $\\mathrm{Var}(X)$ 分别为：",
-    options: ["$2$ 和 $8$", "$2$ 和 $4$", "$4$ 和 $8$", "$2$ 和 $2$"],
-    answer: 0,
+    options: ["$2$ 和 $4$", "$4$ 和 $8$", "$2$ 和 $2$", "$2$ 和 $8$"],
+    answer: 3,
     solution: "对照正态分布特征函数 $\\varphi(t)=\\exp(i\\mu t - \\frac{1}{2}\\sigma^2 t^2)$，立刻读出 $\\mu=2$，$\\frac{1}{2}\\sigma^2=4\\Rightarrow \\sigma^2=8$。"
   },
   {
@@ -2112,8 +2321,8 @@ registerQuizzes("ch4", [
   {
     id: "q4_3", tag: "CLT 计算概率",
     stem: "设 $X_1,\\dots,X_{100}$ 独立同分布，均服从 $Exp(1)$，利用中心极限定理估计 $P\\left(\\sum_{i=1}^{100} X_i > 120\\right)$ 约为（已知 $\\Phi(2)=0.9772$）：",
-    options: ["$0.0228$", "$0.9772$", "$0.0456$", "$0.1587$"],
-    answer: 0,
+    options: ["$0.9772$", "$0.0456$", "$0.0228$", "$0.1587$"],
+    answer: 2,
     solution: "$Exp(1)$ 满足 $\\mu=1, \\sigma=1$。故 $S_{100}=\\sum X_i \\approx N(100, 100)$，标准化得 $P(S_{100}>120)\\approx 1-\\Phi\\left(\\frac{120-100}{\\sqrt{100}}\\right)=1-\\Phi(2)=1-0.9772=0.0228$。"
   },
   {
@@ -2323,8 +2532,8 @@ registerQuizzes("ch5", [
   {
     id: "q5_1", tag: "正态抽样分布",
     stem: "设 $x_1,\\dots,x_{10}$ 是来自正态总体 $N(0, 4)$ 的样本，$\\bar{x}, s^2$ 分别为样本均值与样本方差，则 $\\dfrac{9s^2}{4}$ 服从：",
-    options: ["$\\chi^2(9)$", "$\\chi^2(10)$", "$t(9)$", "$F(1,9)$"],
-    answer: 0,
+    options: ["$\\chi^2(10)$", "$t(9)$", "$\\chi^2(9)$", "$F(1,9)$"],
+    answer: 2,
     solution: "由正态抽样核心定理，$\\frac{(n-1)s^2}{\\sigma^2}\\sim \\chi^2(n-1)$。这里 $n=10, \\sigma^2=4$，故 $\\frac{9s^2}{4}\\sim \\chi^2(9)$。"
   },
   {
@@ -2337,15 +2546,15 @@ registerQuizzes("ch5", [
   {
     id: "q5_3", tag: "下侧分位数性质",
     stem: "按教材下侧分位数记号，若已知 $F_{0.95}(5, 10)=3.33$，则 $F_{0.05}(10, 5)$ 等于：",
-    options: ["$1/3.33\\approx 0.30$", "$3.33$", "$-3.33$", "$1-3.33$"],
-    answer: 0,
+    options: ["$3.33$", "$-3.33$", "$1-3.33$", "$1/3.33\\approx 0.30$"],
+    answer: 3,
     solution: "利用 $F$ 分布倒数性质：$F_{\\alpha}(n,m)=\\frac{1}{F_{1-\\alpha}(m,n)}$。因此 $F_{0.05}(10,5)=\\frac{1}{F_{0.95}(5,10)}=\\frac{1}{3.33}\\approx 0.30$。"
   },
   {
     id: "q5_4", tag: "奈曼因子分解定理",
     stem: "设 $x_1,\\dots,x_n$ 是来自泊松总体 $P(\\lambda)$ 的样本，则 $\\lambda$ 的充分统计量是：",
-    options: ["$T=\\sum_{i=1}^n x_i$", "$T=\\max x_i$", "$T=\\prod_{i=1}^n x_i$", "$T=s^2$"],
-    answer: 0,
+    options: ["$T=\\max x_i$", "$T=\\sum_{i=1}^n x_i$", "$T=\\prod_{i=1}^n x_i$", "$T=s^2$"],
+    answer: 1,
     solution: "样本联合分布列为 $p(x_1,\\dots,x_n;\\lambda)=e^{-n\\lambda}\\lambda^{\\sum x_i}\\cdot \\frac{1}{\\prod x_i!}$，由因子分解定理可知 $T=\\sum_{i=1}^n x_i$（或其一一对应函数 $\\bar{x}$）是 $\\lambda$ 的充分统计量。"
   }
 ]);
@@ -2355,31 +2564,31 @@ registerQuizzes("ch6", [
     id: "q6_1", tag: "MLE 边界情形",
     stem: "设 $x_1,\\dots,x_n$ 是来自均匀分布 $U(0,\\theta)$ 的样本，则参数 $\\theta$ 的矩估计与最大似然估计分别为：",
     options: [
-      "$2\\bar{x}$ 和 $x_{(n)}$",
       "$\\bar{x}$ 和 $x_{(n)}$",
+      "$2\\bar{x}$ 和 $x_{(n)}$",
       "$2\\bar{x}$ 和 $2\\bar{x}$",
       "$\\frac{n+1}{n}x_{(n)}$ 和 $x_{(n)}$"
     ],
-    answer: 0,
+    answer: 1,
     solution: "总体均值 $E(X)=\\theta/2\\Rightarrow$ 矩估计 $\\hat{\\theta}_M=2\\bar{x}$；似然函数 $L(\\theta)=\\theta^{-n}\\cdot I(x_{(n)}\\le \\theta)$ 关于 $\\theta$ 严格递减，故在左边界 $\\theta=x_{(n)}$ 处取最大值，即 $\\hat{\\theta}_{\\text{MLE}}=x_{(n)}$。"
   },
   {
     id: "q6_2", tag: "贝叶斯共轭先验",
     stem: "设硬币正面概率 $\\theta$ 的先验分布为 $U(0,1)=Be(1,1)$，抛掷 8 次出现 6 次正面，则 $\\theta$ 的后验分布与后验期望估计为：",
     options: [
-      "$Be(7, 3)$，估计值 $0.7$",
       "$Be(6, 2)$，估计值 $0.75$",
       "$Be(7, 3)$，估计值 $0.75$",
-      "$Be(6, 3)$，估计值 $2/3$"
+      "$Be(6, 3)$，估计值 $2/3$",
+      "$Be(7, 3)$，估计值 $0.7$"
     ],
-    answer: 0,
+    answer: 3,
     solution: "由 Beta-二项共轭性，后验分布为 $Be(1+6, 1+8-6)=Be(7,3)$。Beta 分布期望为 $\\frac{a}{a+b}=\\frac{7}{7+3}=0.7$。"
   },
   {
     id: "q6_3", tag: "费希尔信息与 C-R 下界",
     stem: "设 $x_1,\\dots,x_n$ 来自泊松总体 $P(\\lambda)$，已知单个样本的费希尔信息量 $I(\\lambda)=1/\\lambda$，则 $\\lambda$ 的无偏估计方差的 C-R 下界为：",
-    options: ["$\\lambda / n$", "$\\lambda^2 / n$", "$1 / (n\\lambda)$", "$n / \\lambda$"],
-    answer: 0,
+    options: ["$\\lambda^2 / n$", "$1 / (n\\lambda)$", "$\\lambda / n$", "$n / \\lambda$"],
+    answer: 2,
     solution: "这里 $g(\\lambda)=\\lambda, g'(\\lambda)=1$，故 C-R 下界为 $\\frac{1}{nI(\\lambda)}=\\frac{\\lambda}{n}$。而样本均值 $\\bar{x}$ 无偏且 $\\mathrm{Var}(\\bar{x})=\\lambda/n$ 恰好达到下界，故 $\\bar{x}$ 是 UMVUE。"
   },
   {
@@ -2397,7 +2606,7 @@ registerQuizzes("ch6", [
 // ==================== CH7: ALPHA / BETA / POWER ====================
 let ch7Chart = null;
 function invNormApprox(p) {
-  // Beasley-Springer-Moro approximation for standard normal quantile
+  // Peter Acklam's rational approximation for standard normal quantile
   const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.3577518672690, -30.66479806614716, 2.506628277459239];
   const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
   const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
@@ -2488,15 +2697,27 @@ function loadCh8Preset(kind) {
   drawCh8OLS();
 }
 
+function tCrit95(df) {
+  // Exact two-sided 95% t-distribution quantile t_{0.975}(df)
+  const tbl = [
+    0, 12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228,
+    2.201, 2.179, 2.160, 2.145, 2.131, 2.120, 2.110, 2.101, 2.093, 2.086,
+    2.080, 2.074, 2.069, 2.064, 2.060, 2.056, 2.052, 2.048, 2.045, 2.042
+  ];
+  if (df <= 0) return 1.96;
+  if (df < tbl.length) return tbl[df];
+  return 1.96 + 2.37 / df + 3.0 / (df * df);
+}
+
 function drawCh8OLS() {
   const canvas = document.getElementById("ch8-ols-canvas");
   if (!canvas) return;
-  const rect = canvas.parentElement.getBoundingClientRect();
+  const rect = canvas.getBoundingClientRect();
   const dpr = window.devicePixelRatio || 1;
-  const W = Math.max(320, rect.width - 16);
-  const H = Math.max(240, rect.height - 16);
-  canvas.width = W * dpr;
-  canvas.height = H * dpr;
+  const W = Math.max(280, rect.width || (canvas.parentElement.getBoundingClientRect().width - 16));
+  const H = Math.max(220, rect.height || (canvas.parentElement.getBoundingClientRect().height - 16));
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
   const ctx = canvas.getContext("2d");
   ctx.scale(dpr, dpr);
   ctx.clearRect(0, 0, W, H);
@@ -2537,18 +2758,23 @@ function drawCh8OLS() {
   const r2 = lyy > 0 ? sr / lyy : 0;
   const r = lxx * lyy > 0 ? lxy / Math.sqrt(lxx * lyy) : 0;
   const sigmaHat = Math.sqrt(se / (n - 2));
-  const fStat = se > 0 ? (sr / 1) / (se / (n - 2)) : 999;
+  const fStat = se > 1e-12 ? (sr / 1) / (se / (n - 2)) : Infinity;
 
   document.getElementById("ch8-eq").textContent = `ŷ = ${b0.toFixed(2)} ${b1 >= 0 ? '+' : '-'} ${Math.abs(b1).toFixed(2)}x`;
   document.getElementById("ch8-n").textContent = String(n);
   document.getElementById("ch8-r2").textContent = (r2 * 100).toFixed(1) + "%";
   document.getElementById("ch8-r").textContent = r.toFixed(3);
-  document.getElementById("ch8-f").textContent = fStat.toFixed(2);
+  document.getElementById("ch8-f").textContent = Number.isFinite(fStat) ? fStat.toFixed(2) : "∞";
   document.getElementById("ch8-se").textContent = sigmaHat.toFixed(3);
 
-  // Approximate 95% confidence & prediction bands (t ≈ 2.2)
-  const tVal = 2.2;
+  // Exact 95% confidence & prediction bands using t_{0.975}(n - 2)
+  const tVal = tCrit95(n - 2);
   const steps = 60;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(padL, padT, W - padL - padR, H - padT - padB);
+  ctx.clip();
+
   // Confidence band for E(y0)
   ctx.fillStyle = "rgba(79,70,229,0.14)";
   ctx.beginPath();
@@ -2606,6 +2832,7 @@ function drawCh8OLS() {
     ctx.fillStyle = "#ffffff";
     ctx.beginPath(); ctx.arc(px, py, 1.8, 0, Math.PI * 2); ctx.fill();
   });
+  ctx.restore();
 }
 
 registerPageInit("page-8", (first) => {
@@ -2634,7 +2861,6 @@ registerPageInit("page-8", (first) => {
 registerPageInit("page-9", () => {
   const answered = Object.values(appState.quizAnswers);
   const correct = answered.filter(a => a.correct).length;
-  const total = Object.keys(QUIZ_BANK).length;
   document.getElementById("cs-answered").textContent = String(answered.length);
   document.getElementById("cs-correct").textContent = String(correct);
   document.getElementById("cs-rate").textContent = answered.length ? Math.round((correct / answered.length) * 100) + "%" : "0%";
@@ -2653,26 +2879,26 @@ registerQuizzes("ch7", [
     id: "q7_2", tag: "p 值决策准则",
     stem: "某假设检验算得 $p=0.032$，则在显著性水平 $\\alpha=0.05$ 与 $\\alpha=0.01$ 下，决策结论分别为：",
     options: [
-      "$\\alpha=0.05$ 拒绝 $H_0$；$\\alpha=0.01$ 不拒绝 $H_0$",
       "两者均拒绝 $H_0$",
       "两者均不拒绝 $H_0$",
+      "$\\alpha=0.05$ 拒绝 $H_0$；$\\alpha=0.01$ 不拒绝 $H_0$",
       "$\\alpha=0.05$ 不拒绝 $H_0$；$\\alpha=0.01$ 拒绝 $H_0$"
     ],
-    answer: 0,
-    solution: "由 $p$ 值判定准则：$p\\le \\alpha$ 时拒绝 $H_0$。因为 $0.01 < 0.032 \\le 0.05$，所以在 $\\alpha=0.05$ 下拒绝 $H_0$，在 $\\alpha=0.01$ 下不拒绝 $H_0$。"
+    answer: 2,
+    solution: "由 $p$ 值判定准则：$p\\le \\alpha$ 时拒绝 $H_0$。因为 $0.01 \\lt 0.032 \\le 0.05$，所以在 $\\alpha=0.05$ 下拒绝 $H_0$，在 $\\alpha=0.01$ 下不拒绝 $H_0$。"
   },
   {
     id: "q7_3", tag: "卡方列联表自由度",
     stem: "对一份 $3\\times 4$ 的列联表进行两属性独立性 $\\chi^2$ 检验，检验统计量近似服从卡方分布的自由度为：",
-    options: ["$6$", "$11$", "$12$", "$7$"],
-    answer: 0,
+    options: ["$11$", "$6$", "$12$", "$7$"],
+    answer: 1,
     solution: "$r\\times c$ 列联表独立性检验的自由度公式为 $(r-1)(c-1)=(3-1)(4-1)=6$。"
   },
   {
     id: "q7_4", tag: "检验与置信区间对偶",
     stem: "对正态总体均值 $\\mu$ 算得 $95\\%$ 双侧置信区间为 $[48.2, 51.8]$，则在 $\\alpha=0.05$ 下检验 $H_0:\\mu=52$ vs $H_1:\\mu\\neq 52$ 的结论是：",
-    options: ["拒绝 $H_0$", "不拒绝 $H_0$", "无法判断", "需改用单侧检验"],
-    answer: 0,
+    options: ["不拒绝 $H_0$", "无法判断", "需改用单侧检验", "拒绝 $H_0$"],
+    answer: 3,
     solution: "由双侧假设检验与置信区间的对偶关系，$H_0:\\mu=\\mu_0$ 不被拒绝当且仅当 $\\mu_0$ 落在 $1-\\alpha$ 置信区间内。因为 $52\\notin[48.2,51.8]$，故在 $\\alpha=0.05$ 下拒绝 $H_0$。"
   }
 ]);
@@ -2681,15 +2907,15 @@ registerQuizzes("ch8", [
   {
     id: "q8_1", tag: "单因子 ANOVA 自由度",
     stem: "某单因子方差分析共有 $r=4$ 个水平，每个水平重复观测 $6$ 次（总样本量 $n=24$），则检验统计量 $F=MS_A/MS_e$ 在 $H_0$ 下服从：",
-    options: ["$F(3, 20)$", "$F(4, 20)$", "$F(3, 23)$", "$F(4, 24)$"],
-    answer: 0,
+    options: ["$F(4, 20)$", "$F(3, 23)$", "$F(4, 24)$", "$F(3, 20)$"],
+    answer: 3,
     solution: "因子自由度为 $r-1=3$，误差自由度为 $n-r=24-4=20$，故 $F\\sim F(3, 20)$。"
   },
   {
     id: "q8_2", tag: "ANOVA 平方和与均方",
     stem: "在上题 $r=4, n=24$ 中，若测得总平方和 $S_T=120$，组内误差平方和 $S_e=60$，则 $F$ 统计量的值为：",
-    options: ["$6.67$", "$3.00$", "$1.00$", "$20.0$"],
-    answer: 0,
+    options: ["$3.00$", "$6.67$", "$1.00$", "$20.0$"],
+    answer: 1,
     solution: "$S_A=S_T-S_e=120-60=60$；$MS_A=60/3=20$；$MS_e=60/20=3$；故 $F=20/3\\approx 6.67$。"
   },
   {
@@ -2708,12 +2934,12 @@ registerQuizzes("ch8", [
     id: "q8_4", tag: "置信区间 vs 预测区间",
     stem: "在一元线性回归中，在相同 $x_0$ 和相同置信水平 $1-\\alpha$ 下，关于 $E(y_0)$ 的置信区间与单个新观测值 $y_0$ 的预测区间，说法正确的是：",
     options: [
-      "$y_0$ 的预测区间比 $E(y_0)$ 的置信区间更宽",
       "两者宽度完全相同",
       "$E(y_0)$ 的置信区间更宽",
+      "$y_0$ 的预测区间比 $E(y_0)$ 的置信区间更宽",
       "当 $x_0=\\bar{x}$ 时预测区间宽度为 0"
     ],
-    answer: 0,
+    answer: 2,
     solution: "预测单个新值 $y_0=\\beta_0+\\beta_1 x_0+\\varepsilon_0$ 不仅有参数估计误差，还叠加了新误差项 $\\varepsilon_0$ 的方差 $\\sigma^2$，因此根号内多了一个 $+1$，预测区间恒更宽。"
   }
 ]);
