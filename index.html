@@ -709,7 +709,7 @@
           <div class="space-y-1.5">
             <p><strong>① 马尔可夫不等式证明</strong>（连续型直觉版）：因 $X\ge 0$，舍去 $[0,a)$ 上的非负积分，并在 $[a,\infty)$ 上用 $x\ge a$ 缩小被积函数：</p>
             $$E(X)=\int_0^{+\infty} x\,p(x)\,dx \ge \int_a^{+\infty} x\,p(x)\,dx \ge a\int_a^{+\infty} p(x)\,dx = a\,P(X\ge a)$$
-            <p class="text-xs text-slate-500">（离散/一般情形通用证法：构造示性变量 $I_{\{X\ge a\}}$，因 $X\ge 0$ 恒有 $a\,I_{\{X\ge a\}}\le X$，两边取期望即得 $a\,P(X\ge a)\le E(X)$。）</p>
+            <p class="text-xs text-slate-500">（离散/一般情形通用证法：构造<strong>示性变量</strong> $I_{\{X\ge a\}}$——事件 $X\ge a$ 发生时取 $1$、否则取 $0$，其期望恰为 $P(X\ge a)$。因 $X\ge 0$ 恒有 $a\,I_{\{X\ge a\}}\le X$，两边取期望即得 $a\,P(X\ge a)\le E(X)$。）</p>
             <p><strong>② 切比雪夫不等式证明</strong>：令非负随机变量 $Y=(X-E(X))^2\ge 0$，取门槛 $a=\varepsilon^2>0$，直接套用马尔可夫不等式：</p>
             $$P(|X-E(X)|\ge \varepsilon)=P\big((X-E(X))^2\ge \varepsilon^2\big)\le \frac{E[(X-E(X))^2]}{\varepsilon^2}=\frac{\mathrm{Var}(X)}{\varepsilon^2}$$
           </div>
@@ -824,7 +824,7 @@
     </div>
 
     <details class="proof-box">
-      <summary>展开查看：3 道手把手实战例题（一看就会用「核」秒杀积分与贝叶斯后验）</summary>
+      <summary>展开查看：3 道手把手实战例题（一看就会用「核」秒杀复杂定积分）</summary>
       <div class="proof-body space-y-2.5">
         <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
           <div class="font-bold text-slate-900">例 1（Gamma 核秒杀积分）：计算 $I=\int_0^{+\infty} x^3 e^{-2x}\,dx$</div>
@@ -837,10 +837,10 @@
           $$J = e^2 \int_{-\infty}^{+\infty} e^{-\frac{(x-1)^2}{2(1/2)^2}}\,dx = e^2 \cdot \sqrt{2\pi}\cdot\frac{1}{2} = \frac{\sqrt{2\pi}}{2}e^2$$
         </div>
         <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
-          <div class="font-bold text-slate-900">例 3（Beta 核秒杀第 6 章贝叶斯后验）：先验 $\theta\sim Be(2,3)$，投 5 次出 4 正，求后验分布</div>
-          <p class="mt-1">把所有不含 $\theta$ 的常数全扔掉，只乘含 $\theta$ 的核：先验核 $\theta^{2-1}(1-\theta)^{3-1}$ 乘以似然核 $\theta^4(1-\theta)^1$：</p>
-          $$\pi(\theta\mid x)\propto \theta^{1}(1-\theta)^{2}\cdot \theta^4(1-\theta)^1 = \theta^{5}(1-\theta)^{3} = \theta^{6-1}(1-\theta)^{4-1}$$
-          <p>一眼认出这是 $Be(6,4)$ 的 Beta 核，所以后验分布直接就是 $Be(6,4)$（连贝叶斯分母积分都不用算！）。</p>
+          <div class="font-bold text-slate-900">例 3（Beta 核秒杀多项式定积分）：计算 $K=\int_0^1 x^2(1-x)^3\,dx$</div>
+          <p class="mt-1">无需把 $(1-x)^3$ 展开逐项积分！直接对照 Beta 核 $x^{a-1}(1-x)^{b-1}\ (0\lt x\lt 1)$：这里 $x^2=x^{3-1}$，$(1-x)^3=(1-x)^{4-1}$，故 <strong>$a=3,\ b=4$</strong>。直接套用 $1/c$：</p>
+          $$K=\frac{\Gamma(3)\Gamma(4)}{\Gamma(3+4)}=\frac{2!\cdot 3!}{6!}=\frac{2\times 6}{720}=\frac{1}{60}$$
+          <p class="text-xs text-slate-500 mt-1">（注：学到第 6 章贝叶斯估计时，还会用同样的 Beta 核直接“秒配”后验分布！）</p>
         </div>
       </div>
     </details>
@@ -897,8 +897,8 @@
         <tr><td>均匀分布</td><td>$U(a,b)$</td><td>$\frac{1}{b-a},\ x\in(a,b)$</td><td>$\frac{a+b}{2}$</td><td>$\frac{(b-a)^2}{12}$</td><td>等可能连续模型</td></tr>
         <tr><td>指数分布</td><td>$Exp(\lambda)$</td><td>$\lambda e^{-\lambda x},\ x>0$</td><td>$1/\lambda$</td><td>$1/\lambda^2$</td><td><strong>连续无记忆性</strong> $P(X>s+t\mid X>s)=P(X>t)$；$Ga(1,\lambda)$</td></tr>
         <tr><td>正态分布</td><td>$N(\mu,\sigma^2)$</td><td>$\frac{1}{\sqrt{2\pi}\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$</td><td>$\mu$</td><td>$\sigma^2$</td><td>$3\sigma$准则: 68.3%/95.4%/99.7%</td></tr>
-        <tr><td>伽马分布</td><td>$Ga(\alpha,\lambda)$</td><td>$\frac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x},\ x>0$</td><td>$\alpha/\lambda$</td><td>$\alpha/\lambda^2$</td><td>$\chi^2(n)=Ga(\frac{n}{2},\frac{1}{2})$</td></tr>
-        <tr><td>贝塔分布</td><td>$Be(a,b)$</td><td>$\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}x^{a-1}(1-x)^{b-1},\ 0 \lt x \lt 1$</td><td>$\frac{a}{a+b}$</td><td>$\frac{ab}{(a+b)^2(a+b+1)}$</td><td>二项分布的共轭先验（第6章必用）</td></tr>
+        <tr><td>伽马分布</td><td>$Ga(\alpha,\lambda)$</td><td>$\frac{\lambda^\alpha}{\Gamma(\alpha)}x^{\alpha-1}e^{-\lambda x},\ x>0$</td><td>$\alpha/\lambda$</td><td>$\alpha/\lambda^2$</td><td>$\chi^2(n)=Ga(\frac{n}{2},\frac{1}{2})$（第5章将学）</td></tr>
+        <tr><td>贝塔分布</td><td>$Be(a,b)$</td><td>$\frac{\Gamma(a+b)}{\Gamma(a)\Gamma(b)}x^{a-1}(1-x)^{b-1},\ 0 \lt x \lt 1$</td><td>$\frac{a}{a+b}$</td><td>$\frac{ab}{(a+b)^2(a+b+1)}$</td><td>定义在 $(0,1)$ 的连续分布（第6章贝叶斯将用）</td></tr>
       </tbody>
     </table>
   </div>
@@ -927,8 +927,8 @@
       <h3 class="font-bold text-slate-900">1. 边际分布、独立性与多维函数</h3>
       <ul class="text-sm text-slate-700 space-y-1.5">
         <li><strong>边际密度</strong>：$p_X(x)=\int_{-\infty}^{+\infty}p(x,y)\,dy$；独立 $\iff p(x,y)=p_X(x)p_Y(y)$（<strong>注意</strong>：支撑区域必须是矩形乘积区域！）。</li>
-        <li><strong>独立和的卷积与雅可比变换</strong>：独立时 $p_{X+Y}(z)=\int_{-\infty}^{+\infty}p_X(x)p_Y(z-x)\,dx$；泊松、二项（同$p$）、正态、伽马（同$\lambda$）、卡方均具可加性。一般二维可逆变换 $(U,V)=g(X,Y)$ 有 $p_{U,V}(u,v)=p_{X,Y}(x,y)\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$。</li>
-        <li><strong>最大/最小值分布</strong>（$X_1,\dots,X_n$ i.i.d.）：
+        <li><strong>独立和的卷积与雅可比变换</strong>：独立时 $p_{X+Y}(z)=\int_{-\infty}^{+\infty}p_X(x)p_Y(z-x)\,dx$；泊松、二项（同$p$）、正态、伽马（同$\lambda$）、卡方（第5章将学）均具可加性。一般二维可逆变换 $(U,V)=g(X,Y)$ 有 $p_{U,V}(u,v)=p_{X,Y}(x,y)\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$。</li>
+        <li><strong>最大/最小值分布</strong>（$X_1,\dots,X_n$ <strong>i.i.d.，即独立同分布</strong>）：
           $F_{\max}(y)=[F(y)]^n$，$F_{\min}(z)=1-[1-F(z)]^n$。
           <br/>高频结论：若 $X_i\stackrel{\text{i.i.d.}}{\sim}Exp(\lambda)$，则 $\min X_i\sim Exp(n\lambda)$。</li>
       </ul>
@@ -1061,7 +1061,7 @@
     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-2.5">
       <h3 class="font-bold text-slate-900">1. 收敛关系与特征函数</h3>
       <ul class="text-sm text-slate-700 space-y-1.5">
-        <li><strong>收敛强弱链</strong>：几乎必然收敛（$X_n\xrightarrow{\text{a.s.}} X$）$\Rightarrow$ 依概率收敛（$X_n\xrightarrow{P} X$）$\Rightarrow$ 按分布收敛（$X_n\xrightarrow{L} X$）；当极限为<strong>常数 $c$</strong> 时，$P$ 与 $L$ 收敛等价。</li>
+        <li><strong>收敛强弱链</strong>：几乎必然收敛（$X_n\xrightarrow{\text{a.s.}} X$，即 $P(\lim X_n=X)=1$）$\Rightarrow$ 依概率收敛（$X_n\xrightarrow{P} X$，即对 $\forall\varepsilon>0,\ P(|X_n-X|\ge\varepsilon)\to 0$）$\Rightarrow$ 按分布收敛（$X_n\xrightarrow{L} X$，即分布函数 $F_n(x)\to F(x)$ 于连续点处）；当极限为<strong>常数 $c$</strong> 时，$P$ 与 $L$ 收敛等价。</li>
         <li><strong>特征函数</strong>：$\varphi_X(t)=E(e^{itX})$ 必存在且唯一决定分布，满足 $\varphi(0)=1,\ |\varphi(t)|\le 1$、线性变换 $\varphi_{aX+b}(t)=e^{ibt}\varphi_X(at)$；独立和满足 $\varphi_{X+Y}(t)=\varphi_X(t)\varphi_Y(t)$。</li>
         <li><strong>求矩神器</strong>：若 $E(|X|^k) \lt \infty$，则 $\varphi^{(k)}(0)=i^k E(X^k)$。</li>
       </ul>
@@ -1100,7 +1100,7 @@
         $$P\big(|\bar{X}_n-\bar{\mu}_n|\ge \varepsilon\big)\le \frac{\mathrm{Var}(\bar{X}_n)}{\varepsilon^2}\le \frac{C}{n\varepsilon^2}\xrightarrow{n\to\infty} 0$$
         <p><strong>② 林德伯格–莱维 CLT 证明思路</strong>：令 $Y_i=\frac{X_i-\mu}{\sigma}$（$E(Y_i)=0, \mathrm{Var}(Y_i)=1$），其特征函数在 $0$ 附近泰勒展开为 $\varphi_Y(u)=1-\frac{u^2}{2}+o(u^2)$。则标准化和 $Z_n=\frac{1}{\sqrt{n}}\sum_{i=1}^n Y_i$ 的特征函数满足：</p>
         $$\varphi_{Z_n}(t)=\left[\varphi_Y\!\left(\frac{t}{\sqrt{n}}\right)\right]^n=\left(1-\frac{t^2}{2n}+o\!\left(\frac{1}{n}\right)\right)^n \xrightarrow{n\to\infty} e^{-t^2/2}$$
-        <p>由于 $e^{-t^2/2}$ 正是标准正态分布 $N(0,1)$ 的特征函数，由列维连续性定理即得 $Z_n\xrightarrow{L}N(0,1)$。</p>
+        <p>由于 $e^{-t^2/2}$ 正是标准正态分布 $N(0,1)$ 的特征函数，由<strong>列维连续性定理</strong>（“特征函数逐点收敛于某连续函数 $\Rightarrow$ 随机变量按分布收敛”）即得 $Z_n\xrightarrow{L}N(0,1)$。</p>
       </div>
     </details>
   </div>
@@ -1159,7 +1159,7 @@
         <tr><td>泊松 $P(\lambda)$</td><td>$\exp\{\lambda(e^{it}-1)\}$</td><td>证明泊松可加性与泊松定理</td></tr>
         <tr><td>正态 $N(\mu,\sigma^2)$</td><td>$\exp\!\left(i\mu t - \frac{1}{2}\sigma^2 t^2\right)$</td><td>证明独立正态线性组合仍正态</td></tr>
         <tr><td>指数 $Exp(\lambda)$</td><td>$\left(1 - \frac{it}{\lambda}\right)^{-1}$</td><td>Gamma 分布 $\alpha=1$ 特例</td></tr>
-        <tr><td>伽马 $Ga(\alpha,\lambda)$</td><td>$\left(1 - \frac{it}{\lambda}\right)^{-\alpha}$</td><td>证明同 $\lambda$ Gamma / $\chi^2$ 可加性</td></tr>
+        <tr><td>伽马 $Ga(\alpha,\lambda)$</td><td>$\left(1 - \frac{it}{\lambda}\right)^{-\alpha}$</td><td>证明同 $\lambda$ Gamma / $\chi^2$（第5章将学）可加性</td></tr>
       </tbody>
     </table>
   </div>
@@ -1306,13 +1306,13 @@
       <h3 class="font-bold text-slate-900">2. 优良性、UMVUE 与 C-R 下界</h3>
       <ul class="text-sm text-slate-700 space-y-1.5">
         <li><strong>四大标准</strong>：无偏性 $E(\hat\theta)=\theta$、有效性（方差小）、均方误差 $\mathrm{MSE}=\mathrm{Var}+\text{Bias}^2$、相合性 $\hat\theta_n\xrightarrow{P}\theta$。</li>
-        <li><span class="new4e-badge text-[11px] font-bold px-1.5 py-0.5 rounded mr-1">第四版新增 §6.4.4</span><strong>指数型分布族与 UMVUE</strong>：若 $p(x;\theta)=c(\theta)h(x)\exp\{\sum c_j(\theta)T_j(x)\}$ 且自然参数 $(c_1(\theta),\dots,c_k(\theta))$ 值域含 $k$ 维开矩形（满秩），则 $T$ 是<strong>完备充分统计量</strong>；由 Lehmann-Scheffé 定理，基于 $T$ 的无偏估计即为唯一 UMVUE！</li>
+        <li><span class="new4e-badge text-[11px] font-bold px-1.5 py-0.5 rounded mr-1">第四版新增 §6.4.4</span><strong>指数型分布族与 UMVUE</strong>：若 $p(x;\theta)=c(\theta)h(x)\exp\{\sum c_j(\theta)T_j(x)\}$ 且自然参数 $(c_1(\theta),\dots,c_k(\theta))$ 值域含 $k$ 维开矩形（满秩），则 $T$ 是<strong>完备充分统计量</strong>（完备性指 $E_\theta[h(T)]\equiv 0 \Rightarrow h\equiv 0$，保证无偏估计唯一）；由 Lehmann-Scheffé 定理，基于 $T$ 的无偏估计即为唯一 UMVUE！</li>
         <li><strong>C-R 不等式</strong>：对 $g(\theta)$ 的无偏估计 $T$，有 $\mathrm{Var}(T)\ge \dfrac{[g'(\theta)]^2}{nI(\theta)}$，其中费希尔信息量 $I(\theta)=E\!\left[\left(\frac{\partial \ln p}{\partial \theta}\right)^2\right]=-E\!\left[\frac{\partial^2 \ln p}{\partial \theta^2}\right]$。</li>
       </ul>
       <details class="proof-box">
         <summary>展开查看：克拉美–拉奥（C-R）不等式证明</summary>
         <div class="proof-body space-y-1.5">
-          <p>记样本联合密度 $L(\theta)=\prod_{i=1}^n p(x_i;\theta)$，定义得分函数 $S=\frac{\partial \ln L(\theta)}{\partial \theta}$。在正则条件（积分与求导可交换）下：</p>
+          <p>记样本联合密度 $L(\theta)=\prod_{i=1}^n p(x_i;\theta)$，定义得分函数 $S=\frac{\partial \ln L(\theta)}{\partial \theta}$。在正则条件（积分与求导可交换，常见分布除 $U(0,\theta)$ 等支撑域依赖 $\theta$ 的情形外均满足）下：</p>
           <p>① 对 $\int L(\theta)\,dx=1$ 求导得 $E(S)=0$，且由独立性 $\mathrm{Var}(S)=nI(\theta)$；</p>
           <p>② 对无偏性 $\int T(x)L(\theta)\,dx=g(\theta)$ 两边关于 $\theta$ 求导得 $\mathrm{Cov}(T,S)=E(TS)=g'(\theta)$；</p>
           <p>③ 由柯西–施瓦茨不等式 $[\mathrm{Cov}(T,S)]^2\le \mathrm{Var}(T)\mathrm{Var}(S)$ 即得：</p>
@@ -1324,18 +1324,27 @@
 
   <!-- Bayesian Conjugate Prior + Confidence Interval Table -->
   <div class="grid md:grid-cols-2 gap-4">
-    <div class="trap-box rounded-2xl p-5 space-y-2 text-sm">
+    <div class="trap-box rounded-2xl p-5 space-y-2.5 text-sm">
       <h3 class="font-bold text-amber-900">3. 贝叶斯估计与三大共轭先验（§6.5）</h3>
-      <p class="text-slate-700">后验密度 $\pi(\theta\mid x)\propto p(x\mid\theta)\pi(\theta)$（用<strong>核</strong>速配），平方损失下贝叶斯估计即<strong>后验期望</strong> $\hat{\theta}_B=E(\theta\mid x)$：</p>
+      <p class="text-xs text-slate-700 leading-relaxed">把未知参数 $\theta$ 也看作随机变量：抽样前的信念分布叫<strong>先验分布</strong> $\pi(\theta)$；给定 $\theta$ 下观测到样本的概率/密度 $p(x\mid\theta)$ 即<strong>似然函数</strong>；结合样本更新后的条件分布叫<strong>后验分布</strong> $\pi(\theta\mid x)\propto p(x\mid\theta)\pi(\theta)$（利用第 2 章学的<strong>「核」</strong>速配）。在<strong>平方损失</strong>（使误差平方期望 $E[(\hat\theta-\theta)^2]$ 最小）下，贝叶斯估计恰为<strong>后验期望</strong> $\hat{\theta}_B=E(\theta\mid x)$：</p>
       <ul class="space-y-1 text-xs text-slate-800 list-disc list-inside">
         <li><strong>Beta–二项</strong>：先验 $Be(a,b)$ + 样本 $x\sim b(n,\theta)$ $\Rightarrow$ 后验 $Be(a+x, b+n-x)$。</li>
         <li><strong>Gamma–泊松</strong>：先验 $Ga(\alpha,\lambda)$ + 样本 $\sum x_i$ $\Rightarrow$ 后验 $Ga(\alpha+\sum x_i, \lambda+n)$。</li>
         <li><strong>正态–正态</strong>：后验均值是先验均值与样本均值 $\bar{x}$ 按精度（方差倒数）加权平均。</li>
       </ul>
+      <details class="proof-box">
+        <summary>展开查看：用「核」秒配贝叶斯后验示例（Beta–二项）</summary>
+        <div class="proof-body space-y-1.5">
+          <p>设硬币正面概率 $\theta$ 的先验分布为 $Be(2,3)$，实际抛掷 5 次出现 4 次正面。求后验分布时，把所有不含 $\theta$ 的常数全扔掉，只保留<strong>先验核</strong> $\theta^{2-1}(1-\theta)^{3-1}$ 乘以<strong>似然核</strong> $\theta^4(1-\theta)^1$：</p>
+          $$\pi(\theta\mid x)\propto \theta^{1}(1-\theta)^{2}\cdot \theta^4(1-\theta)^1 = \theta^{5}(1-\theta)^{3} = \theta^{6-1}(1-\theta)^{4-1}$$
+          <p>一眼认出这是 $Be(6,4)$ 的 Beta 核，因此后验分布直接为 $Be(6,4)$（无需计算分母积分），后验期望估计为 $\frac{6}{6+4}=0.6$。</p>
+        </div>
+      </details>
     </div>
 
     <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
-      <h3 class="font-bold text-slate-900 mb-2">4. 单正态总体 $1-\alpha$ 置信区间速查（下侧分位数）</h3>
+      <h3 class="font-bold text-slate-900 mb-1.5">4. 单正态总体 $1-\alpha$ 置信区间速查（下侧分位数）</h3>
+      <p class="text-xs text-slate-600 mb-2"><strong>枢轴量</strong>：同时含样本与待估参数 $\theta$、但其概率分布完全不依赖任何未知参数的表达式（由此可反解出 $\theta$ 的区间）。</p>
       <table class="std-table text-xs">
         <thead><tr><th>参数与条件</th><th>枢轴量</th><th>$1-\alpha$ 双侧置信区间</th></tr></thead>
         <tbody>
@@ -2306,7 +2315,7 @@ function updateCh2Chart() {
       data.push(gammaPDF(x, alpha, lambda));
     }
     bgColors = "rgba(168,85,247,0.2)";
-    note = `特例：$\\alpha=1$ 为指数分布；$\\alpha=n/2,\\lambda=1/2$ 即自由度为 $n$ 的卡方分布 $\\chi^2(n)$。`;
+    note = `特例：$\\alpha=1$ 为指数分布；$\\alpha=n/2,\\lambda=1/2$ 即第 5 章将正式定义的卡方分布 $\\chi^2(n)$。`;
   }
 
   document.getElementById("ch2-mean").textContent = mean.toFixed(3);
